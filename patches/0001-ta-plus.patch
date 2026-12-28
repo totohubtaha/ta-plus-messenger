@@ -1,5 +1,5 @@
 diff --git a/Swiftgram/SGItemListUI/Sources/SGItemListUI.swift b/Swiftgram/SGItemListUI/Sources/SGItemListUI.swift
-index d04e634..53de9ec 100644
+index d04e6344..53de9ec1 100644
 --- a/Swiftgram/SGItemListUI/Sources/SGItemListUI.swift
 +++ b/Swiftgram/SGItemListUI/Sources/SGItemListUI.swift
 @@ -55,6 +55,9 @@ public final class SGItemListArguments<BoolSetting: Hashable, SliderSetting: Has
@@ -49,7 +49,7 @@ index d04e634..53de9ec 100644
              }
          case let .percentageSlider(_, _, setting, value):
 diff --git a/Swiftgram/SGPeerInfoRows/Sources/SGPeerInfoRows.swift b/Swiftgram/SGPeerInfoRows/Sources/SGPeerInfoRows.swift
-index fabaaf4..3207bb3 100644
+index fabaaf41..3207bb3c 100644
 --- a/Swiftgram/SGPeerInfoRows/Sources/SGPeerInfoRows.swift
 +++ b/Swiftgram/SGPeerInfoRows/Sources/SGPeerInfoRows.swift
 @@ -183,7 +183,7 @@ func sgPeerInfoSettingsItems(context: AccountContext, paymentsEnabled: Bool, pre
@@ -62,7 +62,7 @@ index fabaaf4..3207bb3 100644
      }))
      return items
 diff --git a/Swiftgram/SGSettingsUI/Images.xcassets/SwiftgramContextMenu.imageset/Contents.json b/Swiftgram/SGSettingsUI/Images.xcassets/SwiftgramContextMenu.imageset/Contents.json
-index 6fb419f..05239c6 100644
+index 6fb419fc..05239c67 100644
 --- a/Swiftgram/SGSettingsUI/Images.xcassets/SwiftgramContextMenu.imageset/Contents.json
 +++ b/Swiftgram/SGSettingsUI/Images.xcassets/SwiftgramContextMenu.imageset/Contents.json
 @@ -1,12 +1,15 @@
@@ -90,13 +90,13 @@ index 6fb419f..05239c6 100644
 \ No newline at end of file
 diff --git a/Swiftgram/SGSettingsUI/Images.xcassets/SwiftgramContextMenu.imageset/taplus_menu.svg b/Swiftgram/SGSettingsUI/Images.xcassets/SwiftgramContextMenu.imageset/taplus_menu.svg
 new file mode 100644
-index 0000000..5d644c0
+index 00000000..5d644c0a
 --- /dev/null
 +++ b/Swiftgram/SGSettingsUI/Images.xcassets/SwiftgramContextMenu.imageset/taplus_menu.svg
 @@ -0,0 +1 @@
 +<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M3 7H10V9H7.5V17H5.5V9H3V7Z M12.2 7H14.4L17.6 17H15.4L14.8 15H11.8L11.2 17H9.1L12.2 7Z M13.3 10L12.4 13.2H14.2L13.3 10Z M18 5H19.5V6.7H21.2V8.2H19.5V9.9H18V8.2H16.3V6.7H18V5Z" fill="black"/></svg>
 diff --git a/Swiftgram/SGSettingsUI/Images.xcassets/SwiftgramSettings.imageset/Contents.json b/Swiftgram/SGSettingsUI/Images.xcassets/SwiftgramSettings.imageset/Contents.json
-index 1bf20b6..f3edaf7 100644
+index 1bf20b6b..f3edaf70 100644
 --- a/Swiftgram/SGSettingsUI/Images.xcassets/SwiftgramSettings.imageset/Contents.json
 +++ b/Swiftgram/SGSettingsUI/Images.xcassets/SwiftgramSettings.imageset/Contents.json
 @@ -1,13 +1,12 @@
@@ -9403,7 +9403,7 @@ HcmV?d00001
 
 diff --git a/Swiftgram/SGSettingsUI/Images.xcassets/TAPlusLogo.imageset/Contents.json b/Swiftgram/SGSettingsUI/Images.xcassets/TAPlusLogo.imageset/Contents.json
 new file mode 100644
-index 0000000..db7670e
+index 00000000..db7670e1
 --- /dev/null
 +++ b/Swiftgram/SGSettingsUI/Images.xcassets/TAPlusLogo.imageset/Contents.json
 @@ -0,0 +1,12 @@
@@ -16938,7 +16938,7 @@ literal 0
 HcmV?d00001
 
 diff --git a/Swiftgram/SGSettingsUI/Sources/SGSettingsController.swift b/Swiftgram/SGSettingsUI/Sources/SGSettingsController.swift
-index c34d79e..a9e941d 100644
+index c34d79e3..a9e941d9 100644
 --- a/Swiftgram/SGSettingsUI/Sources/SGSettingsController.swift
 +++ b/Swiftgram/SGSettingsUI/Sources/SGSettingsController.swift
 @@ -29,6 +29,11 @@ import UndoUI
@@ -17273,7 +17273,7 @@ index c34d79e..a9e941d 100644
              return
 diff --git a/Swiftgram/SGSettingsUI/Sources/TACallRecordingsController.swift b/Swiftgram/SGSettingsUI/Sources/TACallRecordingsController.swift
 new file mode 100644
-index 0000000..477cc3d
+index 00000000..477cc3d5
 --- /dev/null
 +++ b/Swiftgram/SGSettingsUI/Sources/TACallRecordingsController.swift
 @@ -0,0 +1,101 @@
@@ -17380,7 +17380,7 @@ index 0000000..477cc3d
 +}
 diff --git a/Swiftgram/SGSettingsUI/Sources/TASettingsIcon.swift b/Swiftgram/SGSettingsUI/Sources/TASettingsIcon.swift
 new file mode 100644
-index 0000000..a68463a
+index 00000000..a68463a9
 --- /dev/null
 +++ b/Swiftgram/SGSettingsUI/Sources/TASettingsIcon.swift
 @@ -0,0 +1,32 @@
@@ -17418,7 +17418,7 @@ index 0000000..a68463a
 +}
 diff --git a/Swiftgram/SGSettingsUI/Sources/TAStoreController.swift b/Swiftgram/SGSettingsUI/Sources/TAStoreController.swift
 new file mode 100644
-index 0000000..252e753
+index 00000000..252e753a
 --- /dev/null
 +++ b/Swiftgram/SGSettingsUI/Sources/TAStoreController.swift
 @@ -0,0 +1,297 @@
@@ -17720,7 +17720,7 @@ index 0000000..252e753
 +    }
 +}
 diff --git a/Swiftgram/SGSimpleSettings/Sources/SimpleSettings.swift b/Swiftgram/SGSimpleSettings/Sources/SimpleSettings.swift
-index 3496084..6f53e2a 100644
+index 34960843..6f53e2a8 100644
 --- a/Swiftgram/SGSimpleSettings/Sources/SimpleSettings.swift
 +++ b/Swiftgram/SGSimpleSettings/Sources/SimpleSettings.swift
 @@ -185,6 +185,13 @@ public class SGSimpleSettings {
@@ -17775,7 +17775,7 @@ index 3496084..6f53e2a 100644
      public var videoPIPSwipeDirection: String
 diff --git a/Swiftgram/SGSimpleSettings/Sources/TACallRecordings.swift b/Swiftgram/SGSimpleSettings/Sources/TACallRecordings.swift
 new file mode 100644
-index 0000000..8a0a8df
+index 00000000..8a0a8df9
 --- /dev/null
 +++ b/Swiftgram/SGSimpleSettings/Sources/TACallRecordings.swift
 @@ -0,0 +1,44 @@
@@ -17824,7 +17824,7 @@ index 0000000..8a0a8df
 +    }
 +}
 diff --git a/Swiftgram/SGStrings/Sources/LocalizationManager.swift b/Swiftgram/SGStrings/Sources/LocalizationManager.swift
-index 331586a..cb19aca 100644
+index 331586aa..cb19acac 100644
 --- a/Swiftgram/SGStrings/Sources/LocalizationManager.swift
 +++ b/Swiftgram/SGStrings/Sources/LocalizationManager.swift
 @@ -65,28 +65,8 @@ public class SGLocalizationManager {
@@ -17871,7 +17871,7 @@ index 331586a..cb19aca 100644
  
  public let i18n = SGLocalizationManager.shared.localizedString
 diff --git a/Swiftgram/SGStrings/Strings/ar.lproj/SGLocalizable.strings b/Swiftgram/SGStrings/Strings/ar.lproj/SGLocalizable.strings
-index 3297ca1..1fb4564 100644
+index 3297ca17..1fb45647 100644
 --- a/Swiftgram/SGStrings/Strings/ar.lproj/SGLocalizable.strings
 +++ b/Swiftgram/SGStrings/Strings/ar.lproj/SGLocalizable.strings
 @@ -15,7 +15,7 @@
@@ -17991,7 +17991,7 @@ index 3297ca1..1fb4564 100644
 +"Settings.NY.Notice" = "متاح لفترة محدودة!";
 +"Settings.HideAccountInNotifications" = "إخفاء الحساب في الإشعارات";
 diff --git a/Swiftgram/SGStrings/Strings/en.lproj/SGLocalizable.strings b/Swiftgram/SGStrings/Strings/en.lproj/SGLocalizable.strings
-index 126fea7..7c43e08 100644
+index 126fea71..7c43e08e 100644
 --- a/Swiftgram/SGStrings/Strings/en.lproj/SGLocalizable.strings
 +++ b/Swiftgram/SGStrings/Strings/en.lproj/SGLocalizable.strings
 @@ -3,8 +3,8 @@
@@ -18066,7 +18066,7 @@ index 126fea7..7c43e08 100644
  
  "AuthorizationError.Notice" = "Telegram logged out current session.";
 diff --git a/Swiftgram/SGTelegramUIExtensions/Sources/SGTelegramUIExtensions.swift b/Swiftgram/SGTelegramUIExtensions/Sources/SGTelegramUIExtensions.swift
-index de013e3..7aefa2d 100644
+index de013e36..7aefa2df 100644
 --- a/Swiftgram/SGTelegramUIExtensions/Sources/SGTelegramUIExtensions.swift
 +++ b/Swiftgram/SGTelegramUIExtensions/Sources/SGTelegramUIExtensions.swift
 @@ -209,7 +209,7 @@ func sgInsertContextMenu(actions: inout [ContextMenuItem], sgActions: inout [Con
@@ -18079,7 +18079,7 @@ index de013e3..7aefa2d 100644
      }, action: { c, _ in
          popSGItems = { [weak c] in
 diff --git a/Telegram/BUILD b/Telegram/BUILD
-index 0d31add..55165ba 100644
+index 0d31add1..55165ba4 100644
 --- a/Telegram/BUILD
 +++ b/Telegram/BUILD
 @@ -325,23 +325,7 @@ filegroup(
@@ -52019,7 +52019,7 @@ literal 0
 HcmV?d00001
 
 diff --git a/Telegram/Telegram-iOS/Swiftgram.icon/icon.json b/Telegram/Telegram-iOS/Swiftgram.icon/icon.json
-index 1118413..2577136 100644
+index 11184136..25771360 100644
 --- a/Telegram/Telegram-iOS/Swiftgram.icon/icon.json
 +++ b/Telegram/Telegram-iOS/Swiftgram.icon/icon.json
 @@ -1,70 +1,30 @@
@@ -52111,7 +52111,7 @@ index 1118413..2577136 100644
  }
 \ No newline at end of file
 diff --git a/Telegram/Telegram-iOS/en.lproj/InfoPlist.strings b/Telegram/Telegram-iOS/en.lproj/InfoPlist.strings
-index 5d8809e..046ecb0 100644
+index 5d8809ed..046ecb0a 100644
 --- a/Telegram/Telegram-iOS/en.lproj/InfoPlist.strings
 +++ b/Telegram/Telegram-iOS/en.lproj/InfoPlist.strings
 @@ -1,9 +1,9 @@
@@ -52129,7 +52129,7 @@ index 5d8809e..046ecb0 100644
  "NSPhotoLibraryUsageDescription" = "We need this so that you can share photos and videos from your photo library and save the ones you capture.";
  "NSPhotoLibraryAddUsageDescription" = "We need this so that you can save photos and videos to your photo library and save the ones you capture.";
 diff --git a/Telegram/Telegram-iOS/en.lproj/Localizable.strings b/Telegram/Telegram-iOS/en.lproj/Localizable.strings
-index 959ac88..436a070 100644
+index 959ac883..436a070c 100644
 --- a/Telegram/Telegram-iOS/en.lproj/Localizable.strings
 +++ b/Telegram/Telegram-iOS/en.lproj/Localizable.strings
 @@ -402,23 +402,23 @@
@@ -52757,7 +52757,7 @@ index 959ac88..436a070 100644
  "WebApp.DisclaimerContinue" = "Continue";
  "WebApp.Disclaimer_URL" = "https://telegram.org/tos/mini-apps";
 diff --git a/Telegram/Telegram-iOS/ko.lproj/InfoPlist.strings b/Telegram/Telegram-iOS/ko.lproj/InfoPlist.strings
-index b692e0a..bfbbbf8 100644
+index b692e0af..bfbbbf8f 100644
 --- a/Telegram/Telegram-iOS/ko.lproj/InfoPlist.strings
 +++ b/Telegram/Telegram-iOS/ko.lproj/InfoPlist.strings
 @@ -1,5 +1,5 @@
@@ -52767,8 +52767,80 @@ index b692e0a..bfbbbf8 100644
  "NSContactsUsageDescription" = "Telegram will continuously upload your contacts to its heavily encrypted cloud servers to let you connect with your friends across all your devices.";
  "NSLocationWhenInUseUsageDescription" = "친구에게 회원님의 위치를 전송할 경우 위치를 지도에 표시하기 위해 텔레그램이 위치 정보에 접근할 수 있어야 합니다.";
  "NSLocationAlwaysUsageDescription" = "친구에게 회원님의 위치를 전송할 경우 위치를 지도에 표시하기 위해 텔레그램이 위치 정보에 접근할 수 있어야 합니다. 애플워치에 위치 전송을 위해서도 필요합니다.";
+diff --git a/submodules/BuildConfig/BUILD b/submodules/BuildConfig/BUILD
+index 3f528a26..f41bb169 100644
+--- a/submodules/BuildConfig/BUILD
++++ b/submodules/BuildConfig/BUILD
+@@ -13,6 +13,15 @@ load(
+     "telegram_enable_siri",
+ )
+ 
++# MARK: TA PLUS: the API keys go into the app masked, so that a plain search of the file does not show them.
++# BuildConfig.m undoes it. This hides them from a quick look only, not from someone who studies the app.
++_TA_API_ID_MASKED = int(telegram_api_id) ^ 0x2A7105C3
++
++_TA_API_HASH_MASKED = ",".join([
++    str(int(telegram_api_hash[i * 2:i * 2 + 2], 16) ^ ((0x5B + i * 37) % 256))
++    for i in range(len(telegram_api_hash) // 2)
++])
++
+ objc_library(
+     name = "BuildConfig",
+     module_name = "BuildConfig",
+@@ -23,8 +32,8 @@ objc_library(
+     copts = [
+         "-Werror",
+         "-DAPP_SG_CONFIG=\\\"{}\\\"".format(sg_config.replace('"', '\\\\\\"')),
+-        "-DAPP_CONFIG_API_ID={}".format(telegram_api_id),
+-        "-DAPP_CONFIG_API_HASH=\\\"{}\\\"".format(telegram_api_hash),
++        "-DTA_API_ID_MASKED={}".format(_TA_API_ID_MASKED),
++        "-DTA_API_HASH_MASKED={}".format(_TA_API_HASH_MASKED),
+         "-DAPP_CONFIG_IS_INTERNAL_BUILD={}".format(telegram_is_internal_build),
+         "-DAPP_CONFIG_IS_APPSTORE_BUILD={}".format(telegram_is_appstore_build),
+         "-DAPP_CONFIG_APPSTORE_ID={}".format(telegram_appstore_id),
+diff --git a/submodules/BuildConfig/Sources/BuildConfig.m b/submodules/BuildConfig/Sources/BuildConfig.m
+index 2e49d598..fa98728b 100644
+--- a/submodules/BuildConfig/Sources/BuildConfig.m
++++ b/submodules/BuildConfig/Sources/BuildConfig.m
+@@ -96,6 +96,23 @@ API_AVAILABLE(ios(10))
+ 
+ @end
+ 
++// MARK: TA PLUS
++// The masks are volatile, so that the compiler does not work the values out and store them in the open.
++static volatile int32_t taApiIdMask = 0x2A7105C3;
++static volatile uint8_t taApiHashMask = 0x5B;
++static const uint8_t taApiHashMasked[] = { TA_API_HASH_MASKED };
++
++static void taUnmaskApiHash(char *result) {
++    static const char digits[] = "0123456789abcdef";
++    size_t count = sizeof(taApiHashMasked);
++    for (size_t i = 0; i < count; i++) {
++        uint8_t value = taApiHashMasked[i] ^ (uint8_t)(taApiHashMask + i * 37);
++        result[i * 2] = digits[value >> 4];
++        result[i * 2 + 1] = digits[value & 15];
++    }
++    result[count * 2] = 0;
++}
++
+ @implementation BuildConfig
+ 
+ + (NSString *)bundleId {
+@@ -133,8 +150,10 @@ API_AVAILABLE(ios(10))
+     self = [super init];
+     if (self != nil) {
+         _sgConfig = @(APP_SG_CONFIG);
+-        _apiId = APP_CONFIG_API_ID;
+-        _apiHash = @(APP_CONFIG_API_HASH);
++        _apiId = TA_API_ID_MASKED ^ taApiIdMask;
++        char apiHash[sizeof(taApiHashMasked) * 2 + 1];
++        taUnmaskApiHash(apiHash);
++        _apiHash = @(apiHash);
+         
+         _dataDict = [[NSMutableDictionary alloc] init];
+         
 diff --git a/submodules/Display/Source/Font.swift b/submodules/Display/Source/Font.swift
-index e53d8ae..05b05c8 100644
+index e53d8ae6..05b05c88 100644
 --- a/submodules/Display/Source/Font.swift
 +++ b/submodules/Display/Source/Font.swift
 @@ -1,5 +1,7 @@
@@ -57621,7 +57693,7 @@ z-}e1Tocqm8KdyV<(|zoDeSKH+`i_79F9D2xmg9c{8lP~(UzMij00000NkvXXu0mjf
 D7VYi2
 
 diff --git a/submodules/TelegramCallsUI/BUILD b/submodules/TelegramCallsUI/BUILD
-index c7775f3..f7fa028 100644
+index c7775f32..f7fa028a 100644
 --- a/submodules/TelegramCallsUI/BUILD
 +++ b/submodules/TelegramCallsUI/BUILD
 @@ -43,6 +43,7 @@ apple_resource_bundle(
@@ -57633,7 +57705,7 @@ index c7775f3..f7fa028 100644
  ]
  
 diff --git a/submodules/TelegramCallsUI/Sources/CallControllerNodeV2.swift b/submodules/TelegramCallsUI/Sources/CallControllerNodeV2.swift
-index b37752b..6eaaac3 100644
+index b37752b8..6eaaac3e 100644
 --- a/submodules/TelegramCallsUI/Sources/CallControllerNodeV2.swift
 +++ b/submodules/TelegramCallsUI/Sources/CallControllerNodeV2.swift
 @@ -19,6 +19,7 @@ import MetalEngine
@@ -57709,7 +57781,7 @@ index b37752b..6eaaac3 100644
      }
  }
 diff --git a/submodules/TelegramCallsUI/Sources/PresentationCall.swift b/submodules/TelegramCallsUI/Sources/PresentationCall.swift
-index acedec1..d6bf097 100644
+index acedec12..d6bf0976 100644
 --- a/submodules/TelegramCallsUI/Sources/PresentationCall.swift
 +++ b/submodules/TelegramCallsUI/Sources/PresentationCall.swift
 @@ -184,6 +184,9 @@ public final class PresentationCallImpl: PresentationCall {
@@ -57784,7 +57856,7 @@ index acedec1..d6bf097 100644
              conferenceCallContext.setIsMuted(action: value ? .muted(isPushToTalkActive: false) : .unmuted)
 diff --git a/submodules/TelegramCallsUI/Sources/TACallRecorder.swift b/submodules/TelegramCallsUI/Sources/TACallRecorder.swift
 new file mode 100644
-index 0000000..b089d78
+index 00000000..b089d78f
 --- /dev/null
 +++ b/submodules/TelegramCallsUI/Sources/TACallRecorder.swift
 @@ -0,0 +1,222 @@
@@ -58011,7 +58083,7 @@ index 0000000..b089d78
 +    }
 +}
 diff --git a/submodules/TelegramCore/Sources/State/Core/SyncCoreReadStateExecutors.swift b/submodules/TelegramCore/Sources/State/Core/SyncCoreReadStateExecutors.swift
-index 737a85f..39dddce 100644
+index 737a85f0..39dddcec 100644
 --- a/submodules/TelegramCore/Sources/State/Core/SyncCoreReadStateExecutors.swift
 +++ b/submodules/TelegramCore/Sources/State/Core/SyncCoreReadStateExecutors.swift
 @@ -2,6 +2,8 @@ import Foundation
@@ -58035,7 +58107,7 @@ index 737a85f..39dddce 100644
          if peerId.namespace == Namespaces.Peer.SecretChat {
              // A read date of zero (nothing read yet, or a push no read accompanied) is not one the server takes
 diff --git a/submodules/TelegramCore/Sources/State/ManagedAccountPresence.swift b/submodules/TelegramCore/Sources/State/ManagedAccountPresence.swift
-index 7256668..0ccfeb1 100644
+index 7256668b..0ccfeb12 100644
 --- a/submodules/TelegramCore/Sources/State/ManagedAccountPresence.swift
 +++ b/submodules/TelegramCore/Sources/State/ManagedAccountPresence.swift
 @@ -1,5 +1,7 @@
@@ -58057,7 +58129,7 @@ index 7256668..0ccfeb1 100644
              self.onlineTimer?.invalidate()
              self.onlineTimer = nil
 diff --git a/submodules/TelegramCore/Sources/State/ManagedLocalInputActivities.swift b/submodules/TelegramCore/Sources/State/ManagedLocalInputActivities.swift
-index e8e0887..d319d08 100644
+index e8e08874..d319d082 100644
 --- a/submodules/TelegramCore/Sources/State/ManagedLocalInputActivities.swift
 +++ b/submodules/TelegramCore/Sources/State/ManagedLocalInputActivities.swift
 @@ -2,6 +2,8 @@ import Foundation
@@ -58086,7 +58158,7 @@ index e8e0887..d319d08 100644
                  if let activity = activity {
                      switch activity {
 diff --git a/submodules/TelegramCore/Sources/State/ManagedSynchronizeViewStoriesOperations.swift b/submodules/TelegramCore/Sources/State/ManagedSynchronizeViewStoriesOperations.swift
-index 342fef3..3baf76c 100644
+index 342fef32..3baf76c7 100644
 --- a/submodules/TelegramCore/Sources/State/ManagedSynchronizeViewStoriesOperations.swift
 +++ b/submodules/TelegramCore/Sources/State/ManagedSynchronizeViewStoriesOperations.swift
 @@ -2,6 +2,8 @@ import Foundation
@@ -58110,7 +58182,7 @@ index 342fef3..3baf76c 100644
          return .complete()
      }
 diff --git a/submodules/TelegramCore/Sources/State/SynchronizePeerReadState.swift b/submodules/TelegramCore/Sources/State/SynchronizePeerReadState.swift
-index ab53700..088d110 100644
+index ab537004..088d110b 100644
 --- a/submodules/TelegramCore/Sources/State/SynchronizePeerReadState.swift
 +++ b/submodules/TelegramCore/Sources/State/SynchronizePeerReadState.swift
 @@ -1,6 +1,8 @@
@@ -58134,7 +58206,7 @@ index ab53700..088d110 100644
          // Decide whether a request is needed before looking the peer up: inputSecretChat fails
          // with .retry when the peer is not a TelegramSecretChat, which would respin an operation
 diff --git a/submodules/TelegramCore/Sources/TelegramEngine/Messages/Stories.swift b/submodules/TelegramCore/Sources/TelegramEngine/Messages/Stories.swift
-index 1974dca..5b3296c 100644
+index 1974dcae..5b3296c5 100644
 --- a/submodules/TelegramCore/Sources/TelegramEngine/Messages/Stories.swift
 +++ b/submodules/TelegramCore/Sources/TelegramEngine/Messages/Stories.swift
 @@ -2,6 +2,8 @@ import Foundation
@@ -58158,7 +58230,7 @@ index 1974dca..5b3296c 100644
              return transaction.getPeer(peerId).flatMap(apiInputPeer)
          }
 diff --git a/submodules/TelegramUI/Components/Stories/StoryContainerScreen/Sources/StoryItemSetContainerComponent.swift b/submodules/TelegramUI/Components/Stories/StoryContainerScreen/Sources/StoryItemSetContainerComponent.swift
-index 29a56af..f77f88c 100644
+index 29a56af2..f77f88c8 100644
 --- a/submodules/TelegramUI/Components/Stories/StoryContainerScreen/Sources/StoryItemSetContainerComponent.swift
 +++ b/submodules/TelegramUI/Components/Stories/StoryContainerScreen/Sources/StoryItemSetContainerComponent.swift
 @@ -7565,9 +7565,11 @@ public final class StoryItemSetContainerComponent: Component {
@@ -58184,7 +58256,7 @@ index 29a56af..f77f88c 100644
                              } else {
                                  self.presentSaveUpgradeScreen()
 diff --git a/submodules/TelegramUI/Sources/AppDelegate.swift b/submodules/TelegramUI/Sources/AppDelegate.swift
-index d7067d2..c2f6918 100644
+index d7067d25..c2f6918c 100644
 --- a/submodules/TelegramUI/Sources/AppDelegate.swift
 +++ b/submodules/TelegramUI/Sources/AppDelegate.swift
 @@ -595,7 +595,14 @@ private func extractAccountManagerState(records: AccountRecordsView<TelegramAcco
@@ -58231,7 +58303,7 @@ index d7067d2..c2f6918 100644
                  
                  return icons
 diff --git a/submodules/TelegramUI/Sources/TelegramRootController.swift b/submodules/TelegramUI/Sources/TelegramRootController.swift
-index 9a01660..874c930 100644
+index 9a01660e..874c9302 100644
 --- a/submodules/TelegramUI/Sources/TelegramRootController.swift
 +++ b/submodules/TelegramUI/Sources/TelegramRootController.swift
 @@ -1,5 +1,6 @@
@@ -58250,7 +58322,7 @@ index 9a01660..874c930 100644
          tabBarController.navigationPresentation = .master
          // The server's killswitch for swipes between tabs: any value turns them off, from the next swipe on.
 diff --git a/submodules/TelegramUIPreferences/Sources/PresentationThemeSettings.swift b/submodules/TelegramUIPreferences/Sources/PresentationThemeSettings.swift
-index ff7b0c8..118fc7c 100644
+index ff7b0c82..118fc7c9 100644
 --- a/submodules/TelegramUIPreferences/Sources/PresentationThemeSettings.swift
 +++ b/submodules/TelegramUIPreferences/Sources/PresentationThemeSettings.swift
 @@ -721,7 +721,14 @@ public struct PresentationThemeSettings: Codable {
@@ -58270,7 +58342,7 @@ index ff7b0c8..118fc7c 100644
      
      public init(theme: PresentationThemeReference, themePreferredBaseTheme: [Int64: TelegramBaseTheme], themeSpecificAccentColors: [Int64: PresentationThemeAccentColor], themeSpecificChatWallpapers: [Int64: TelegramWallpaper], useSystemFont: Bool, fontSize: PresentationFontSize, listsFontSize: PresentationFontSize, chatBubbleSettings: PresentationChatBubbleSettings, automaticThemeSwitchSetting: AutomaticThemeSwitchSetting, largeEmoji: Bool, reduceMotion: Bool) {
 diff --git a/submodules/TelegramVoip/Sources/OngoingCallContext.swift b/submodules/TelegramVoip/Sources/OngoingCallContext.swift
-index 4500904..62783ea 100644
+index 4500904e..62783ea0 100644
 --- a/submodules/TelegramVoip/Sources/OngoingCallContext.swift
 +++ b/submodules/TelegramVoip/Sources/OngoingCallContext.swift
 @@ -902,6 +902,12 @@ public final class OngoingCallContext {
@@ -58287,7 +58359,7 @@ index 4500904..62783ea 100644
              self.impl.setTone(tone.flatMap { tone in
                  CallAudioTone(samples: tone.samples, sampleRate: tone.sampleRate, loopCount: tone.loopCount)
 diff --git a/submodules/TgVoipWebrtc/PublicHeaders/TgVoipWebrtc/OngoingCallThreadLocalContext.h b/submodules/TgVoipWebrtc/PublicHeaders/TgVoipWebrtc/OngoingCallThreadLocalContext.h
-index f49ffff..ffcf3be 100644
+index f49ffff4..ffcf3be4 100644
 --- a/submodules/TgVoipWebrtc/PublicHeaders/TgVoipWebrtc/OngoingCallThreadLocalContext.h
 +++ b/submodules/TgVoipWebrtc/PublicHeaders/TgVoipWebrtc/OngoingCallThreadLocalContext.h
 @@ -79,6 +79,10 @@
@@ -58302,7 +58374,7 @@ index f49ffff..ffcf3be 100644
  - (void)stop;
  
 diff --git a/submodules/TgVoipWebrtc/Sources/OngoingCallThreadLocalContext.mm b/submodules/TgVoipWebrtc/Sources/OngoingCallThreadLocalContext.mm
-index 107af84..847ee5c 100644
+index 107af841..847ee5c5 100644
 --- a/submodules/TgVoipWebrtc/Sources/OngoingCallThreadLocalContext.mm
 +++ b/submodules/TgVoipWebrtc/Sources/OngoingCallThreadLocalContext.mm
 @@ -170,6 +170,28 @@ public:

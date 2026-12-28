@@ -20,10 +20,12 @@ changes in `patches/`. Those projects' licences and credits apply to the result.
 
 1. Get an `api_id` and `api_hash` at https://my.telegram.org (API development tools).
 2. In this repository: Settings, Secrets and variables, Actions, New repository secret. Add `TELEGRAM_API_ID` and
-   `TELEGRAM_API_HASH`. Never put them in a file here.
+   `TELEGRAM_API_HASH`, and `TA_IPA_PASSWORD`, a password of at least 12 characters that you choose. Never put them in
+   a file here.
 3. Actions, Build TA PLUS, Run workflow. The first build takes hours; if it runs out of time, run it again and it goes
    on from the saved cache.
-4. Download `TA-PLUS.ipa` from the run and sign it with Sideloadly or AltStore.
+4. Download the result from the run, open `TA-PLUS.zip` with the password (7-Zip, Keka or a similar app), and sign
+   `TA-PLUS.ipa` with Sideloadly or AltStore.
 
 ## The Arabic font
 

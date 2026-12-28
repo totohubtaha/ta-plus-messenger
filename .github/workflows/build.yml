@@ -23,11 +23,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Check the API secrets
+      - name: Check the secrets
         env:
+          IPA_PASSWORD: ${{ secrets.TA_IPA_PASSWORD }}
           API_ID: ${{ secrets.TELEGRAM_API_ID }}
           API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
-        run: python3 scripts/make_configuration.py "$RUNNER_TEMP/configuration.json" "$BUNDLE_ID" "$TEAM_ID"
+        run: |
+          set -euo pipefail
+          python3 scripts/make_configuration.py "$RUNNER_TEMP/configuration.json" "$BUNDLE_ID" "$TEAM_ID"
+          if [ "${#IPA_PASSWORD}" -lt 12 ]; then
+            echo "::error::The TA_IPA_PASSWORD secret is missing or shorter than 12 characters."
+            exit 1
+          fi
+          command -v 7z || command -v 7zz || brew install sevenzip
 
       - name: Select Xcode
         run: |
@@ -101,20 +109,40 @@ jobs:
           key: bazel-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Package
+        env:
+          IPA_PASSWORD: ${{ secrets.TA_IPA_PASSWORD }}
+          API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/out" "$RUNNER_TEMP/light"
           cp "$SOURCE_DIR/bazel-bin/Telegram/Swiftgram.ipa" "$RUNNER_TEMP/out/TA-PLUS-full.ipa"
           cd "$RUNNER_TEMP/light"
           unzip -q "$RUNNER_TEMP/out/TA-PLUS-full.ipa"
+          if LC_ALL=C grep -rqF "$API_HASH" Payload; then
+            echo "::error::The API hash can be read in the app."
+            exit 1
+          fi
           # Without extensions: a free Apple account can sign it, with one app id.
           rm -rf Payload/*.app/PlugIns Payload/*.app/Extensions Payload/*.app/Watch
           zip -qry "$RUNNER_TEMP/out/TA-PLUS.ipa" Payload
-          ls -lh "$RUNNER_TEMP/out"
+          # This repository's downloads are open to everyone, so the apps leave here locked.
+          sevenzip="$(command -v 7z || command -v 7zz)"
+          mkdir -p "$RUNNER_TEMP/locked"
+          cd "$RUNNER_TEMP/out"
+          "$sevenzip" a -tzip -mx=0 -mem=AES256 -p"$IPA_PASSWORD" "$RUNNER_TEMP/locked/TA-PLUS.zip" TA-PLUS.ipa > /dev/null
+          "$sevenzip" a -tzip -mx=0 -mem=AES256 -p"$IPA_PASSWORD" "$RUNNER_TEMP/locked/TA-PLUS-full.zip" TA-PLUS-full.ipa > /dev/null
+          for file in "$RUNNER_TEMP"/locked/*.zip; do
+            "$sevenzip" t -p"$IPA_PASSWORD" "$file" > /dev/null
+            if "$sevenzip" t -pwrong "$file" > /dev/null 2>&1; then
+              echo "::error::$file is not locked."
+              exit 1
+            fi
+          done
+          ls -lh "$RUNNER_TEMP/locked"
 
       - uses: actions/upload-artifact@v4
         with:
           name: TA-PLUS
-          path: ${{ runner.temp }}/out/*.ipa
+          path: ${{ runner.temp }}/locked/*.zip
           compression-level: 0
           retention-days: 30
