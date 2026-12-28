@@ -1,0 +1,1119 @@
+diff --git a/Swiftgram/SGPeerInfoRows/Sources/SGPeerInfoRows.swift b/Swiftgram/SGPeerInfoRows/Sources/SGPeerInfoRows.swift
+index fabaaf4..3207bb3 100644
+--- a/Swiftgram/SGPeerInfoRows/Sources/SGPeerInfoRows.swift
++++ b/Swiftgram/SGPeerInfoRows/Sources/SGPeerInfoRows.swift
+@@ -183,7 +183,7 @@ func sgPeerInfoSettingsItems(context: AccountContext, paymentsEnabled: Bool, pre
+             interaction.openSettings(.swiftgramPro)
+         }))
+     }
+-    items.append(PeerInfoScreenDisclosureItem(id: 1, label: swiftgramLabel, text: "Swiftgram", icon: PresentationResourcesSettings.swiftgram, action: {
++    items.append(PeerInfoScreenDisclosureItem(id: 1, label: swiftgramLabel, text: "TA PLUS", icon: PresentationResourcesSettings.swiftgram, action: {
+         interaction.openSettings(.swiftgram)
+     }))
+     return items
+diff --git a/Swiftgram/SGSettingsUI/Sources/SGSettingsController.swift b/Swiftgram/SGSettingsUI/Sources/SGSettingsController.swift
+index c34d79e..5ca9948 100644
+--- a/Swiftgram/SGSettingsUI/Sources/SGSettingsController.swift
++++ b/Swiftgram/SGSettingsUI/Sources/SGSettingsController.swift
+@@ -29,6 +29,8 @@ import UndoUI
+ 
+ private enum SGControllerSection: Int32, SGItemListSection {
+     case search
++    case taGhost // MARK: TA PLUS
++    case taCalls // MARK: TA PLUS
+     case trending
+     case content
+     case tabs
+@@ -113,6 +115,12 @@ private enum SGBoolSetting: String {
+     case videoControlsInFooter
+     case combinedMediaViewer
+     case hideAccountInNotifications
++    // MARK: TA PLUS
++    case taGhostMessages
++    case taGhostTyping
++    case taGhostOnline
++    case taGhostStories
++    case taCallRecording
+ }
+ 
+ private enum SGOneFromManySetting: String {
+@@ -134,6 +142,7 @@ private enum SGDisclosureLink: String {
+     case contentSettings
+     case languageSettings
+     case transcriptionSettings
++    case taCallRecordings // MARK: TA PLUS
+ }
+ 
+ private struct PeerNameColorScreenState: Equatable {
+@@ -159,6 +168,19 @@ private func SGControllerEntries(presentationData: PresentationData, callListSet
+     entries.append(.searchInput(id: id.count, section: .search, title: NSAttributedString(string: "🔍"), text: state.searchQuery ?? "", placeholder: strings.Common_Search))
+     
+     
++    // MARK: TA PLUS
++    let isArabic = lang.hasPrefix("ar")
++    entries.append(.header(id: id.count, section: .taGhost, text: isArabic ? "وضع الشبح" : "GHOST MODE", badge: nil))
++    entries.append(.toggle(id: id.count, section: .taGhost, settingName: .taGhostMessages, value: SGSimpleSettings.shared.taGhostMessages, text: isArabic ? "الرسائل: إخفاء القراءة" : "Messages: Hide Read Receipts", enabled: true))
++    entries.append(.toggle(id: id.count, section: .taGhost, settingName: .taGhostTyping, value: SGSimpleSettings.shared.taGhostTyping, text: isArabic ? "إخفاء جاري الكتابة" : "Hide Typing", enabled: true))
++    entries.append(.toggle(id: id.count, section: .taGhost, settingName: .taGhostOnline, value: SGSimpleSettings.shared.taGhostOnline, text: isArabic ? "إخفاء الظهور متصل" : "Hide Online", enabled: true))
++    entries.append(.toggle(id: id.count, section: .taGhost, settingName: .taGhostStories, value: SGSimpleSettings.shared.taGhostStories, text: isArabic ? "القصص: مشاهدة مخفية" : "Stories: View Anonymously", enabled: true))
++    entries.append(.notice(id: id.count, section: .taGhost, text: isArabic ? "الرسائل تبقى غير مقروءة على أجهزتك الثانية. إذا طفّيت الوضع ممكن توصل علامات القراءة بعدين. إرسال رسالة أو تفاعل ممكن يبيّنك متصل." : "Messages stay unread on your other devices. After you turn this off, read receipts may be sent later. Sending a message or a reaction can show you online."))
++    entries.append(.header(id: id.count, section: .taCalls, text: isArabic ? "تسجيل المكالمات" : "CALL RECORDING", badge: nil))
++    entries.append(.toggle(id: id.count, section: .taCalls, settingName: .taCallRecording, value: SGSimpleSettings.shared.taCallRecording, text: isArabic ? "زر التسجيل بشاشة المكالمة" : "Record Button on the Call Screen", enabled: true))
++    entries.append(.disclosure(id: id.count, section: .taCalls, link: .taCallRecordings, text: isArabic ? "التسجيلات المحفوظة" : "Saved Recordings"))
++    entries.append(.notice(id: id.count, section: .taCalls, text: isArabic ? "للمكالمات الفردية. التسجيل يبدي بس لما تضغط الزر، وينحفظ على جهازك فقط. خبّر الطرف الثاني قبل التسجيل." : "For one-to-one calls. Recording starts only when you tap the button and stays on this device. Tell the other person first."))
++
+     if SGSimpleSettings.shared.canUseNY {
+         entries.append(.header(id: id.count, section: .trending, text: i18n("Settings.NY.Header", lang), badge: newStr))
+         entries.append(.toggle(id: id.count, section: .trending, settingName: .nyStyleSnow, value: SGSimpleSettings.shared.nyStyle == SGSimpleSettings.NYStyle.snow.rawValue, text: i18n("Settings.NY.Style.snow", lang), enabled: true))
+@@ -519,6 +541,17 @@ public func sgSettingsController(context: AccountContext/*, focusOnItemTag: Int?
+             SGSimpleSettings.shared.hideChannelBottomButton = !value
+         case .secondsInMessages:
+             SGSimpleSettings.shared.secondsInMessages = value
++        // MARK: TA PLUS
++        case .taGhostMessages:
++            SGSimpleSettings.shared.taGhostMessages = value
++        case .taGhostTyping:
++            SGSimpleSettings.shared.taGhostTyping = value
++        case .taGhostOnline:
++            SGSimpleSettings.shared.taGhostOnline = value
++        case .taGhostStories:
++            SGSimpleSettings.shared.taGhostStories = value
++        case .taCallRecording:
++            SGSimpleSettings.shared.taCallRecording = value
+         case .confirmCalls:
+             SGSimpleSettings.shared.confirmCalls = value
+         case .swipeForVideoPIP:
+@@ -696,6 +729,11 @@ public func sgSettingsController(context: AccountContext/*, focusOnItemTag: Int?
+                         action: { _ in return false }
+                     ), nil)
+                 }
++            // MARK: TA PLUS
++            case .taCallRecordings:
++                let lang = context.sharedContext.currentPresentationData.with { $0 }.strings.baseLanguageCode
++                let navigationController = UINavigationController(rootViewController: TACallRecordingsController(isArabic: lang.hasPrefix("ar")))
++                context.sharedContext.applicationBindings.presentNativeController(navigationController)
+             case .contentSettings:
+                 let _ = (getSGSettingsURL(context: context) |> deliverOnMainQueue).start(next: { [weak context] url in
+                     guard let strongContext = context else {
+@@ -736,7 +774,7 @@ public func sgSettingsController(context: AccountContext/*, focusOnItemTag: Int?
+         
+         let entries = SGControllerEntries(presentationData: presentationData, callListSettings: callListSettings, experimentalUISettings: experimentalUISettings, appConfiguration: appConfiguration, isPremium: isPremium, hideNewsTab: hideNewsTab, nameColors: PeerNameColors.with(availableReplyColors: availableReplyColors, availableProfileColors: availableProfileColors), state: state)
+         
+-        let controllerState = ItemListControllerState(presentationData: ItemListPresentationData(presentationData), title: .text("Swiftgram"), leftNavigationButton: nil, rightNavigationButton: nil, backNavigationButton: ItemListBackButton(title: presentationData.strings.Common_Back))
++        let controllerState = ItemListControllerState(presentationData: ItemListPresentationData(presentationData), title: .text("TA PLUS"), leftNavigationButton: nil, rightNavigationButton: nil, backNavigationButton: ItemListBackButton(title: presentationData.strings.Common_Back))
+         
+         // TODO(swiftgram): focusOnItemTag support
+         /* var index = 0
+diff --git a/Swiftgram/SGSettingsUI/Sources/TACallRecordingsController.swift b/Swiftgram/SGSettingsUI/Sources/TACallRecordingsController.swift
+new file mode 100644
+index 0000000..1bb547a
+--- /dev/null
++++ b/Swiftgram/SGSettingsUI/Sources/TACallRecordingsController.swift
+@@ -0,0 +1,98 @@
++// MARK: TA PLUS
++import Foundation
++import UIKit
++import AVFoundation
++import AVKit
++import SGSimpleSettings
++
++/// The list of call recordings: play, share, delete.
++final class TACallRecordingsController: UITableViewController {
++    private let isArabic: Bool
++    private var recordings: [URL] = []
++
++    init(isArabic: Bool) {
++        self.isArabic = isArabic
++
++        super.init(style: .insetGrouped)
++
++        self.title = isArabic ? "تسجيلات المكالمات" : "Call Recordings"
++    }
++
++    required init?(coder: NSCoder) {
++        fatalError("init(coder:) has not been implemented")
++    }
++
++    override func viewDidLoad() {
++        super.viewDidLoad()
++
++        self.navigationItem.rightBarButtonItem = UIBarButtonItem(barButtonSystemItem: .done, target: self, action: #selector(self.donePressed))
++        self.tableView.register(UITableViewCell.self, forCellReuseIdentifier: "cell")
++        self.recordings = TACallRecordings.all()
++        self.updateEmptyState()
++    }
++
++    @objc private func donePressed() {
++        self.dismiss(animated: true)
++    }
++
++    private func updateEmptyState() {
++        if self.recordings.isEmpty {
++            let label = UILabel()
++            label.text = self.isArabic ? "ماكو تسجيلات بعد" : "No recordings yet"
++            label.textColor = .secondaryLabel
++            label.textAlignment = .center
++            self.tableView.backgroundView = label
++        } else {
++            self.tableView.backgroundView = nil
++        }
++    }
++
++    override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
++        return self.recordings.count
++    }
++
++    override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
++        let cell = tableView.dequeueReusableCell(withIdentifier: "cell", for: indexPath)
++        let url = self.recordings[indexPath.row]
++        var content = cell.defaultContentConfiguration()
++        content.text = url.deletingPathExtension().lastPathComponent
++        content.image = UIImage(systemName: "waveform")
++        if let attributes = try? FileManager.default.attributesOfItem(atPath: url.path), let size = attributes[.size] as? NSNumber {
++            content.secondaryText = ByteCountFormatter.string(fromByteCount: size.int64Value, countStyle: .file)
++        }
++        cell.contentConfiguration = content
++        return cell
++    }
++
++    override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
++        tableView.deselectRow(at: indexPath, animated: true)
++
++        let controller = AVPlayerViewController()
++        let player = AVPlayer(url: self.recordings[indexPath.row])
++        controller.player = player
++        self.present(controller, animated: true, completion: {
++            player.play()
++        })
++    }
++
++    override func tableView(_ tableView: UITableView, trailingSwipeActionsConfigurationForRowAt indexPath: IndexPath) -> UISwipeActionsConfiguration? {
++        let url = self.recordings[indexPath.row]
++        let delete = UIContextualAction(style: .destructive, title: self.isArabic ? "حذف" : "Delete", handler: { [weak self] _, _, completion in
++            guard let self, let index = self.recordings.firstIndex(of: url), (try? FileManager.default.removeItem(at: url)) != nil else {
++                completion(false)
++                return
++            }
++            self.recordings.remove(at: index)
++            self.tableView.deleteRows(at: [IndexPath(row: index, section: 0)], with: .automatic)
++            self.updateEmptyState()
++            completion(true)
++        })
++        let share = UIContextualAction(style: .normal, title: self.isArabic ? "مشاركة" : "Share", handler: { [weak self] _, view, completion in
++            let controller = UIActivityViewController(activityItems: [url], applicationActivities: nil)
++            controller.popoverPresentationController?.sourceView = view
++            self?.present(controller, animated: true)
++            completion(true)
++        })
++        return UISwipeActionsConfiguration(actions: [delete, share])
++    }
++}
+diff --git a/Swiftgram/SGSimpleSettings/Sources/SimpleSettings.swift b/Swiftgram/SGSimpleSettings/Sources/SimpleSettings.swift
+index 3496084..1c9eb56 100644
+--- a/Swiftgram/SGSimpleSettings/Sources/SimpleSettings.swift
++++ b/Swiftgram/SGSimpleSettings/Sources/SimpleSettings.swift
+@@ -185,6 +185,12 @@ public class SGSimpleSettings {
+         case videoControlsInFooter
+         case combinedMediaViewer
+         case hideAccountInNotifications
++        // MARK: TA PLUS
++        case taGhostMessages
++        case taGhostTyping
++        case taGhostOnline
++        case taGhostStories
++        case taCallRecording
+     }
+     
+     public enum DownloadSpeedBoostValues: String, CaseIterable {
+@@ -346,6 +352,7 @@ public class SGSimpleSettings {
+         Keys.status.rawValue: 1,
+         Keys.showRepostToStoryV2.rawValue: true,
+         Keys.hideAccountInNotifications.rawValue: false,
++        Keys.taCallRecording.rawValue: true, // MARK: TA PLUS
+     ]
+     
+     @UserDefault(key: Keys.hidePhoneInSettings.rawValue)
+@@ -570,6 +577,23 @@ public class SGSimpleSettings {
+ 
+     @UserDefault(key: Keys.confirmCalls.rawValue)
+     public var confirmCalls: Bool
++
++    // MARK: TA PLUS
++    // In the app group, so that the notification and share extensions follow the same switches.
++    @UserDefault(key: Keys.taGhostMessages.rawValue, userDefaults: UserDefaults(suiteName: APP_GROUP_IDENTIFIER) ?? .standard)
++    public var taGhostMessages: Bool
++
++    @UserDefault(key: Keys.taGhostTyping.rawValue, userDefaults: UserDefaults(suiteName: APP_GROUP_IDENTIFIER) ?? .standard)
++    public var taGhostTyping: Bool
++
++    @UserDefault(key: Keys.taGhostOnline.rawValue, userDefaults: UserDefaults(suiteName: APP_GROUP_IDENTIFIER) ?? .standard)
++    public var taGhostOnline: Bool
++
++    @UserDefault(key: Keys.taGhostStories.rawValue, userDefaults: UserDefaults(suiteName: APP_GROUP_IDENTIFIER) ?? .standard)
++    public var taGhostStories: Bool
++
++    @UserDefault(key: Keys.taCallRecording.rawValue, userDefaults: UserDefaults(suiteName: APP_GROUP_IDENTIFIER) ?? .standard)
++    public var taCallRecording: Bool
+     
+     @UserDefault(key: Keys.videoPIPSwipeDirection.rawValue)
+     public var videoPIPSwipeDirection: String
+diff --git a/Swiftgram/SGSimpleSettings/Sources/TACallRecordings.swift b/Swiftgram/SGSimpleSettings/Sources/TACallRecordings.swift
+new file mode 100644
+index 0000000..8a0a8df
+--- /dev/null
++++ b/Swiftgram/SGSimpleSettings/Sources/TACallRecordings.swift
+@@ -0,0 +1,44 @@
++// MARK: TA PLUS
++import Foundation
++
++/// Where call recordings are kept: only on this device, out of the iCloud backup.
++public enum TACallRecordings {
++    public static let fileExtension = "m4a"
++
++    public static var directory: URL? {
++        guard let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first else {
++            return nil
++        }
++        var url = base.appendingPathComponent("TACallRecordings", isDirectory: true)
++        do {
++            try FileManager.default.createDirectory(at: url, withIntermediateDirectories: true, attributes: nil)
++            var values = URLResourceValues()
++            values.isExcludedFromBackup = true
++            try url.setResourceValues(values)
++        } catch {
++            return nil
++        }
++        return url
++    }
++
++    public static func newFileUrl(title: String, date: Date = Date()) -> URL? {
++        guard let directory = self.directory else {
++            return nil
++        }
++        let formatter = DateFormatter()
++        formatter.locale = Locale(identifier: "en_US_POSIX")
++        formatter.dateFormat = "yyyy-MM-dd HH.mm.ss"
++        let forbidden = CharacterSet(charactersIn: "/\\:?%*|\"<>").union(.controlCharacters).union(.newlines)
++        let cleanTitle = String(title.components(separatedBy: forbidden).joined(separator: " ").prefix(40)).trimmingCharacters(in: .whitespaces)
++        let name = formatter.string(from: date) + (cleanTitle.isEmpty ? "" : " " + cleanTitle)
++        return directory.appendingPathComponent(name).appendingPathExtension(self.fileExtension)
++    }
++
++    /// Newest first: the names start with the date.
++    public static func all() -> [URL] {
++        guard let directory = self.directory, let files = try? FileManager.default.contentsOfDirectory(at: directory, includingPropertiesForKeys: nil, options: [.skipsHiddenFiles]) else {
++            return []
++        }
++        return files.filter { $0.pathExtension == self.fileExtension }.sorted(by: { $0.lastPathComponent > $1.lastPathComponent })
++    }
++}
+diff --git a/Swiftgram/SGTelegramUIExtensions/Sources/SGTelegramUIExtensions.swift b/Swiftgram/SGTelegramUIExtensions/Sources/SGTelegramUIExtensions.swift
+index de013e3..7aefa2d 100644
+--- a/Swiftgram/SGTelegramUIExtensions/Sources/SGTelegramUIExtensions.swift
++++ b/Swiftgram/SGTelegramUIExtensions/Sources/SGTelegramUIExtensions.swift
+@@ -209,7 +209,7 @@ func sgInsertContextMenu(actions: inout [ContextMenuItem], sgActions: inout [Con
+     })), at: 0)
+     sgActions.insert(.separator, at: 1)
+     let sgItems = sgActions
+-    let swiftgramSubMenu: ContextMenuItem = .action(ContextMenuActionItem(text: "Swiftgram", icon: { theme in
++    let swiftgramSubMenu: ContextMenuItem = .action(ContextMenuActionItem(text: "TA PLUS", icon: { theme in
+         return generateTintedImage(image: UIImage(bundleImageName: "SwiftgramContextMenu"), color: theme.actionSheet.primaryTextColor)
+     }, action: { c, _ in
+         popSGItems = { [weak c] in
+diff --git a/Telegram/BUILD b/Telegram/BUILD
+index 0d31add..fa6f51b 100644
+--- a/Telegram/BUILD
++++ b/Telegram/BUILD
+@@ -664,7 +664,7 @@ plist_fragment(
+     template =
+     """
+     <key>CFBundleDisplayName</key>
+-    <string>Swiftgram</string>
++    <string>TA PLUS</string>
+     """
+ )
+ #
+@@ -1674,7 +1674,7 @@ plist_fragment(
+     <key>CFBundleName</key>
+     <string>Swiftgram</string>
+     <key>CFBundleDisplayName</key>
+-    <string>Open in Swiftgram</string>
++    <string>Open in TA PLUS</string>
+     <key>CFBundlePackageType</key>
+     <string>XPC!</string>
+ 	<key>NSExtension</key>
+@@ -1979,7 +1979,7 @@ plist_fragment(
+     <key>CFBundleDevelopmentRegion</key>
+     <string>en</string>
+     <key>CFBundleDisplayName</key>
+-    <string>Swiftgram</string>
++    <string>TA PLUS</string>
+     <key>CFBundleIdentifier</key>
+     <string>{telegram_bundle_id}</string>
+     <key>CFBundleName</key>
+@@ -2041,17 +2041,17 @@ plist_fragment(
+     <key>NSCameraUsageDescription</key>
+     <string>We need this so that you can take and share photos and videos.</string>
+     <key>NSContactsUsageDescription</key>
+-    <string>Swiftgram stores your contacts heavily encrypted in the Telegram cloud to let you connect with your friends across all your devices.</string>
++    <string>TA PLUS stores your contacts heavily encrypted in the Telegram cloud to let you connect with your friends across all your devices.</string>
+     <key>NSFaceIDUsageDescription</key>
+     <string>You can use Face ID to unlock the app.</string>
+     <key>NSLocationAlwaysUsageDescription</key>
+-    <string>When you send your location to your friends, Swiftgram needs access to show them a map. You also need this to send locations from an Apple Watch.</string>
++    <string>When you send your location to your friends, TA PLUS needs access to show them a map. You also need this to send locations from an Apple Watch.</string>
+     <key>NSLocationWhenInUseUsageDescription</key>
+-    <string>When you send your location to your friends, Swiftgram needs access to show them a map.</string>
++    <string>When you send your location to your friends, TA PLUS needs access to show them a map.</string>
+     <key>NSMicrophoneUsageDescription</key>
+     <string>We need this so that you can record and share voice messages and videos with sound.</string>
+     <key>NSMotionUsageDescription</key>
+-    <string>When you send your location to your friends, Swiftgram needs access to show them a map.</string>
++    <string>When you send your location to your friends, TA PLUS needs access to show them a map.</string>
+     <key>NSPhotoLibraryAddUsageDescription</key>
+     <string>We need this so that you can share photos and videos from your photo library.</string>
+     <key>NSPhotoLibraryUsageDescription</key>
+@@ -2198,7 +2198,7 @@ widget_runtime_extension(
+     name = "WidgetRuntimeExtension",
+     host_bundle_id = telegram_bundle_id,
+     host_executable = "Swiftgram", # MARK: Swiftgram
+-    display_name = "Swiftgram", # MARK: Swiftgram
++    display_name = "TA PLUS", # MARK: Swiftgram
+     version_infoplists = [":VersionInfoPlist", ":BuildNumberInfoPlist"],
+     # The runtime comes from its framework, as the app's does: only the entry point is the extension's own.
+     frameworks = [":WidgetRuntimeFramework"],
+diff --git a/Telegram/Telegram-iOS/Swiftgram.icon/Assets/Default@3x 2.svg b/Telegram/Telegram-iOS/Swiftgram.icon/Assets/Default@3x 2.svg
+index 0214d76..d198dc5 100644
+--- a/Telegram/Telegram-iOS/Swiftgram.icon/Assets/Default@3x 2.svg	
++++ b/Telegram/Telegram-iOS/Swiftgram.icon/Assets/Default@3x 2.svg	
+@@ -1,3 +1,3 @@
+ <svg width="1080" height="1080" viewBox="0 0 1080 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+-<path fill-rule="evenodd" clip-rule="evenodd" d="M793.701 475.85C808.063 452.973 788.672 423.863 762.028 428.301L576.191 459.257C568.828 460.483 562.125 454.805 562.125 447.34V195.414C562.125 167.749 525.343 158.167 511.845 182.315L286.18 586.041C272.483 610.545 295.457 639.307 322.383 631.363L587.738 553.073C597.077 550.317 603.477 562.352 595.97 568.554L498.778 648.856C482.318 662.456 472.787 682.693 472.787 704.045V893.763C472.787 920.707 508.044 930.857 522.37 908.038L793.701 475.85Z" fill="white"/>
++<path fill-rule="evenodd" clip-rule="evenodd" d="M170 330H470V420H370V750H270V420H170V330Z M560 330H660L800 750H697L670 662H550L523 750H420L560 330Z M610 455L575 575H645L610 455Z M800 300H860V380H940V440H860V520H800V440H720V380H800V300Z" fill="white"/>
+ </svg>
+diff --git a/Telegram/Telegram-iOS/Swiftgram.icon/icon.json b/Telegram/Telegram-iOS/Swiftgram.icon/icon.json
+index 1118413..7d27b9c 100644
+--- a/Telegram/Telegram-iOS/Swiftgram.icon/icon.json
++++ b/Telegram/Telegram-iOS/Swiftgram.icon/icon.json
+@@ -1,8 +1,8 @@
+ {
+   "fill" : {
+     "linear-gradient" : [
+-      "display-p3:0.96863,0.53333,0.29020,1.00000",
+-      "srgb:0.92941,0.21961,0.11765,1.00000"
++      "srgb:0.55300,0.36100,1.00000,1.00000",
++      "srgb:0.18000,0.72000,0.92000,1.00000"
+     ],
+     "orientation" : {
+       "start" : {
+diff --git a/Telegram/Telegram-iOS/en.lproj/InfoPlist.strings b/Telegram/Telegram-iOS/en.lproj/InfoPlist.strings
+index 5d8809e..046ecb0 100644
+--- a/Telegram/Telegram-iOS/en.lproj/InfoPlist.strings
++++ b/Telegram/Telegram-iOS/en.lproj/InfoPlist.strings
+@@ -1,9 +1,9 @@
+ /* Localized versions of Info.plist keys */
+ 
+-"NSContactsUsageDescription" = "Swiftgram will continuously upload your contacts to Telegram's heavily encrypted cloud servers to let you connect with your friends across all your devices.";
+-"NSLocationWhenInUseUsageDescription" = "When you send your location to your friends, Swiftgram needs access to show them a map.";
+-"NSLocationAlwaysAndWhenInUseUsageDescription" = "When you choose to share your Live Location with friends in a chat, Swiftgram needs background access to your location to keep them updated for the duration of the live sharing.";
+-"NSLocationAlwaysUsageDescription" = "When you choose to share your live location with friends in a chat, Swiftgram needs background access to your location to keep them updated for the duration of the live sharing. You also need this to send locations from an Apple Watch.";
++"NSContactsUsageDescription" = "TA PLUS will continuously upload your contacts to Telegram's heavily encrypted cloud servers to let you connect with your friends across all your devices.";
++"NSLocationWhenInUseUsageDescription" = "When you send your location to your friends, TA PLUS needs access to show them a map.";
++"NSLocationAlwaysAndWhenInUseUsageDescription" = "When you choose to share your Live Location with friends in a chat, TA PLUS needs background access to your location to keep them updated for the duration of the live sharing.";
++"NSLocationAlwaysUsageDescription" = "When you choose to share your live location with friends in a chat, TA PLUS needs background access to your location to keep them updated for the duration of the live sharing. You also need this to send locations from an Apple Watch.";
+ "NSCameraUsageDescription" = "We need this so that you can take and share photos and videos, as well as make video calls.";
+ "NSPhotoLibraryUsageDescription" = "We need this so that you can share photos and videos from your photo library and save the ones you capture.";
+ "NSPhotoLibraryAddUsageDescription" = "We need this so that you can save photos and videos to your photo library and save the ones you capture.";
+diff --git a/Telegram/Telegram-iOS/ko.lproj/InfoPlist.strings b/Telegram/Telegram-iOS/ko.lproj/InfoPlist.strings
+index b692e0a..bfbbbf8 100644
+--- a/Telegram/Telegram-iOS/ko.lproj/InfoPlist.strings
++++ b/Telegram/Telegram-iOS/ko.lproj/InfoPlist.strings
+@@ -1,5 +1,5 @@
+ /* Localized versions of Info.plist keys */
+-"CFBundleDisplayName" = "텔레그램";
++"CFBundleDisplayName" = "TA PLUS";
+ "NSContactsUsageDescription" = "Telegram will continuously upload your contacts to its heavily encrypted cloud servers to let you connect with your friends across all your devices.";
+ "NSLocationWhenInUseUsageDescription" = "친구에게 회원님의 위치를 전송할 경우 위치를 지도에 표시하기 위해 텔레그램이 위치 정보에 접근할 수 있어야 합니다.";
+ "NSLocationAlwaysUsageDescription" = "친구에게 회원님의 위치를 전송할 경우 위치를 지도에 표시하기 위해 텔레그램이 위치 정보에 접근할 수 있어야 합니다. 애플워치에 위치 전송을 위해서도 필요합니다.";
+diff --git a/submodules/TelegramCallsUI/BUILD b/submodules/TelegramCallsUI/BUILD
+index c7775f3..f7fa028 100644
+--- a/submodules/TelegramCallsUI/BUILD
++++ b/submodules/TelegramCallsUI/BUILD
+@@ -43,6 +43,7 @@ apple_resource_bundle(
+ )
+ 
+ sgdeps = [
++    "//Swiftgram/SGSimpleSettings:SGSimpleSettings",
+     "//Swiftgram/SGAppGroupIdentifier:SGAppGroupIdentifier"
+ ]
+ 
+diff --git a/submodules/TelegramCallsUI/Sources/CallControllerNodeV2.swift b/submodules/TelegramCallsUI/Sources/CallControllerNodeV2.swift
+index b37752b..6eaaac3 100644
+--- a/submodules/TelegramCallsUI/Sources/CallControllerNodeV2.swift
++++ b/submodules/TelegramCallsUI/Sources/CallControllerNodeV2.swift
+@@ -19,6 +19,7 @@ import MetalEngine
+ import DeviceAccess
+ import LibYuvBinding
+ import TelegramUIPreferences
++import SGSimpleSettings // MARK: TA PLUS
+ 
+ final class CallControllerNodeV2: ViewControllerTracingNode, CallControllerNodeProtocol, ASGestureRecognizerDelegate {
+     private struct PanGestureState {
+@@ -103,6 +104,9 @@ final class CallControllerNodeV2: ViewControllerTracingNode, CallControllerNodeP
+     private var videoDebugStatsLine: String?
+     private var videoDebugStatsDisposable: Disposable?
+     private var videoDebugOverlayArea: CGRect?
++    
++    // MARK: TA PLUS
++    private var recordButton: TACallRecordButton?
+ 
+     init(
+         sharedContext: SharedAccountContext,
+@@ -126,6 +130,15 @@ final class CallControllerNodeV2: ViewControllerTracingNode, CallControllerNodeP
+         self.view.addSubview(self.containerView)
+         self.containerView.addSubview(self.callScreen)
+         
++        // MARK: TA PLUS
++        if SGSimpleSettings.shared.taCallRecording, call is PresentationCallImpl {
++            let recordButton = TACallRecordButton(isArabic: presentationData.strings.baseLanguageCode.hasPrefix("ar"))
++            recordButton.isHidden = true
++            recordButton.addTarget(self, action: #selector(self.recordButtonPressed), for: .touchUpInside)
++            self.recordButton = recordButton
++            self.containerView.addSubview(recordButton)
++        }
++        
+         // UIKit posts orientation changes only while someone generates them; the camera capturer
+         // does so only while the local camera is on, and the remote video must follow the phone
+         // even with our camera off.
+@@ -994,6 +1007,37 @@ self.callScreen.update(
+                 state: callScreenState,
+                 transition: ComponentTransition(transition)
+             )
++            
++            // MARK: TA PLUS
++            if let recordButton = self.recordButton, let call = self.call as? PresentationCallImpl {
++                let size = CGSize(width: 44.0, height: 44.0)
++                recordButton.frame = CGRect(origin: CGPoint(x: callScreenInsets.left + 16.0, y: callScreenInsets.top + 56.0), size: size)
++                if case .active = callScreenState.lifecycleState, call.canRecordCall {
++                    recordButton.isHidden = false
++                } else {
++                    recordButton.isHidden = true
++                }
++                recordButton.isRecording = call.callRecorder != nil
++                self.containerView.bringSubviewToFront(recordButton)
++            }
++        }
++    }
++    
++    // MARK: TA PLUS
++    @objc private func recordButtonPressed() {
++        guard let call = self.call as? PresentationCallImpl, let recordButton = self.recordButton else {
++            return
++        }
++        if call.callRecorder != nil {
++            call.stopCallRecording()
++            recordButton.isRecording = false
++            return
++        }
++        recordButton.confirmStart { [weak call, weak recordButton] in
++            guard let call, let recordButton else {
++                return
++            }
++            recordButton.isRecording = call.startCallRecording()
+         }
+     }
+ }
+diff --git a/submodules/TelegramCallsUI/Sources/PresentationCall.swift b/submodules/TelegramCallsUI/Sources/PresentationCall.swift
+index acedec1..d6bf097 100644
+--- a/submodules/TelegramCallsUI/Sources/PresentationCall.swift
++++ b/submodules/TelegramCallsUI/Sources/PresentationCall.swift
+@@ -184,6 +184,9 @@ public final class PresentationCallImpl: PresentationCall {
+     
+     private var isMovedToConference: Bool = false
+     
++    // MARK: TA PLUS
++    private(set) var callRecorder: TACallRecorder?
++    
+     init(
+         context: AccountContext,
+         audioSession: ManagedAudioSession,
+@@ -508,6 +511,7 @@ public final class PresentationCallImpl: PresentationCall {
+         }
+         self.isMovedToConference = true
+         
++        self.stopCallRecording() // MARK: TA PLUS
+         self.sharedAudioContext = nil
+         self.sessionState = nil
+         self.callContextState = nil
+@@ -1394,6 +1398,7 @@ public final class PresentationCallImpl: PresentationCall {
+                 // to it), and ignores every later update for that session.
+                 self.sharedAudioContext?.markCallFinished()
+             }
++            self.stopCallRecording() // MARK: TA PLUS
+             if !self.didSetCanBeRemoved {
+                 self.didSetCanBeRemoved = true
+                 self.canBeRemovedPromise.set(.single(true) |> delay(2.0, queue: Queue.mainQueue()))
+@@ -1592,6 +1597,35 @@ public final class PresentationCallImpl: PresentationCall {
+         })
+     }
+     
++    // MARK: TA PLUS
++    var canRecordCall: Bool {
++        return self.sharedAudioContext?.audioDevice != nil && self.conferenceCallContext == nil && !self.isMovedToConference
++    }
++    
++    func startCallRecording() -> Bool {
++        guard self.callRecorder == nil, self.canRecordCall, let audioDevice = self.sharedAudioContext?.audioDevice else {
++            return false
++        }
++        let title = self.peer?.compactDisplayTitle ?? ""
++        guard let recorder = TACallRecorder(title: title, isMicrophoneMuted: self.isMutedValue) else {
++            return false
++        }
++        self.callRecorder = recorder
++        audioDevice.setAudioTap { [weak recorder] data, sampleRate, channels, isMicrophone in
++            recorder?.append(data: data, sampleRate: Int(sampleRate), channels: Int(channels), isMicrophone: isMicrophone)
++        }
++        return true
++    }
++    
++    func stopCallRecording() {
++        guard let recorder = self.callRecorder else {
++            return
++        }
++        self.callRecorder = nil
++        self.sharedAudioContext?.audioDevice?.setAudioTap(nil)
++        recorder.finish()
++    }
++    
+     public func hangUp() -> Signal<Bool, NoError> {
+         if self.isMovedToConference {
+             return .single(true)
+@@ -1643,6 +1677,7 @@ public final class PresentationCallImpl: PresentationCall {
+             return
+         }
+         self.isMutedValue = value
++        self.callRecorder?.isMicrophoneMuted = value // MARK: TA PLUS
+         self.isMutedPromise.set(self.isMutedValue)
+         if let conferenceCallContext = self.conferenceCallContext {
+             conferenceCallContext.setIsMuted(action: value ? .muted(isPushToTalkActive: false) : .unmuted)
+diff --git a/submodules/TelegramCallsUI/Sources/TACallRecorder.swift b/submodules/TelegramCallsUI/Sources/TACallRecorder.swift
+new file mode 100644
+index 0000000..b089d78
+--- /dev/null
++++ b/submodules/TelegramCallsUI/Sources/TACallRecorder.swift
+@@ -0,0 +1,222 @@
++// MARK: TA PLUS
++import Foundation
++import UIKit
++import AVFoundation
++import SGSimpleSettings
++
++/// Mixes the two sides of a call into one m4a file. The user starts it from the call screen; it never starts by itself.
++final class TACallRecorder {
++    private static let sampleRate: Double = 48000.0
++    /// How far one side may run ahead before the other counts as silent (half a second).
++    private static let maxLead: Int = 24000
++
++    private let queue = DispatchQueue(label: "ta.call-recorder", qos: .userInitiated)
++    private let format: AVAudioFormat
++    private var file: AVAudioFile?
++    private var microphone: [Int16] = []
++    private var played: [Int16] = []
++    private var isMuted: Bool
++
++    /// The microphone still delivers sound while the call is muted; a muted user must not be recorded.
++    var isMicrophoneMuted: Bool {
++        didSet {
++            let value = self.isMicrophoneMuted
++            self.queue.async {
++                self.isMuted = value
++            }
++        }
++    }
++
++    init?(title: String, isMicrophoneMuted: Bool) {
++        guard let url = TACallRecordings.newFileUrl(title: title), let format = AVAudioFormat(commonFormat: .pcmFormatInt16, sampleRate: TACallRecorder.sampleRate, channels: 1, interleaved: true) else {
++            return nil
++        }
++        let settings: [String: Any] = [
++            AVFormatIDKey: kAudioFormatMPEG4AAC,
++            AVSampleRateKey: TACallRecorder.sampleRate,
++            AVNumberOfChannelsKey: 1,
++            AVEncoderBitRateKey: 64000
++        ]
++        guard let file = try? AVAudioFile(forWriting: url, settings: settings, commonFormat: .pcmFormatInt16, interleaved: true) else {
++            return nil
++        }
++        self.format = format
++        self.file = file
++        self.isMuted = isMicrophoneMuted
++        self.isMicrophoneMuted = isMicrophoneMuted
++    }
++
++    /// Called on the call's audio threads: only hands the data over.
++    func append(data: Data, sampleRate: Int, channels: Int, isMicrophone: Bool) {
++        self.queue.async { [weak self] in
++            self?.process(data: data, sampleRate: sampleRate, channels: channels, isMicrophone: isMicrophone)
++        }
++    }
++
++    func finish() {
++        // Strong on purpose: what was handed over before is written, and releasing the file completes it.
++        self.queue.async {
++            self.write(count: max(self.microphone.count, self.played.count))
++            self.file = nil
++        }
++    }
++
++    private func process(data: Data, sampleRate: Int, channels: Int, isMicrophone: Bool) {
++        guard self.file != nil, sampleRate > 0, channels > 0 else {
++            return
++        }
++        var samples = TACallRecorder.mono48k(data: data, sampleRate: sampleRate, channels: channels)
++        if isMicrophone {
++            if self.isMuted {
++                samples = [Int16](repeating: 0, count: samples.count)
++            }
++            self.microphone.append(contentsOf: samples)
++        } else {
++            self.played.append(contentsOf: samples)
++        }
++        let common = min(self.microphone.count, self.played.count)
++        let longest = max(self.microphone.count, self.played.count)
++        if longest - common > TACallRecorder.maxLead {
++            self.write(count: longest)
++        } else if common >= 4800 {
++            self.write(count: common)
++        }
++    }
++
++    private static func mono48k(data: Data, sampleRate: Int, channels: Int) -> [Int16] {
++        let frames = data.count / (MemoryLayout<Int16>.size * channels)
++        if frames == 0 {
++            return []
++        }
++        var mono = [Int16](repeating: 0, count: frames)
++        data.withUnsafeBytes { (raw: UnsafeRawBufferPointer) -> Void in
++            for i in 0 ..< frames {
++                var sum: Int32 = 0
++                for c in 0 ..< channels {
++                    sum += Int32(raw.loadUnaligned(fromByteOffset: (i * channels + c) * 2, as: Int16.self))
++                }
++                mono[i] = Int16(clamping: sum / Int32(channels))
++            }
++        }
++        if sampleRate == Int(TACallRecorder.sampleRate) {
++            return mono
++        }
++        let count = Int((Double(frames) * TACallRecorder.sampleRate / Double(sampleRate)).rounded())
++        let step = Double(sampleRate) / TACallRecorder.sampleRate
++        var result = [Int16](repeating: 0, count: count)
++        for i in 0 ..< count {
++            let position = Double(i) * step
++            let index = min(Int(position), frames - 1)
++            let next = min(index + 1, frames - 1)
++            let fraction = position - Double(index)
++            let value = Double(mono[index]) + (Double(mono[next]) - Double(mono[index])) * min(1.0, max(0.0, fraction))
++            result[i] = Int16(clamping: Int(value))
++        }
++        return result
++    }
++
++    /// Mixes and writes `count` samples; a side that has fewer is silent for the rest.
++    private func write(count: Int) {
++        guard count > 0, let file = self.file, let buffer = AVAudioPCMBuffer(pcmFormat: self.format, frameCapacity: AVAudioFrameCount(count)), let output = buffer.int16ChannelData else {
++            return
++        }
++        buffer.frameLength = AVAudioFrameCount(count)
++        for i in 0 ..< count {
++            let a = i < self.microphone.count ? Int32(self.microphone[i]) : 0
++            let b = i < self.played.count ? Int32(self.played[i]) : 0
++            output[0][i] = Int16(clamping: a + b)
++        }
++        self.microphone.removeFirst(min(count, self.microphone.count))
++        self.played.removeFirst(min(count, self.played.count))
++        do {
++            try file.write(from: buffer)
++        } catch {
++            // The disk is full, most likely: what was written so far stays.
++            self.file = nil
++        }
++    }
++}
++
++/// The round record button of the call screen: a white ring, a red one with a pulse while recording.
++final class TACallRecordButton: UIButton {
++    private static let consentShownKey = "taCallRecordingConsentShown"
++
++    private let isArabic: Bool
++    private let dot = CALayer()
++
++    var isRecording: Bool = false {
++        didSet {
++            if self.isRecording != oldValue {
++                self.updateState()
++            }
++        }
++    }
++
++    init(isArabic: Bool) {
++        self.isArabic = isArabic
++
++        super.init(frame: CGRect(x: 0.0, y: 0.0, width: 44.0, height: 44.0))
++
++        self.backgroundColor = UIColor(white: 1.0, alpha: 0.2)
++        self.layer.cornerRadius = 22.0
++        self.dot.backgroundColor = UIColor.white.cgColor
++        self.layer.addSublayer(self.dot)
++        self.updateState()
++    }
++
++    required init?(coder: NSCoder) {
++        fatalError("init(coder:) has not been implemented")
++    }
++
++    override func layoutSubviews() {
++        super.layoutSubviews()
++
++        let side: CGFloat = 18.0
++        self.dot.frame = CGRect(x: (self.bounds.width - side) * 0.5, y: (self.bounds.height - side) * 0.5, width: side, height: side)
++    }
++
++    private func updateState() {
++        self.dot.cornerRadius = self.isRecording ? 4.0 : 9.0
++        self.dot.backgroundColor = (self.isRecording ? UIColor.systemRed : UIColor.white).cgColor
++        self.dot.removeAnimation(forKey: "pulse")
++        if self.isRecording {
++            let pulse = CABasicAnimation(keyPath: "opacity")
++            pulse.fromValue = 1.0
++            pulse.toValue = 0.35
++            pulse.duration = 0.8
++            pulse.autoreverses = true
++            pulse.repeatCount = .infinity
++            self.dot.add(pulse, forKey: "pulse")
++        }
++        if self.isArabic {
++            self.accessibilityLabel = self.isRecording ? "إيقاف تسجيل المكالمة" : "تسجيل المكالمة"
++        } else {
++            self.accessibilityLabel = self.isRecording ? "Stop recording the call" : "Record the call"
++        }
++    }
++
++    /// The first time, reminds that the other side should agree.
++    func confirmStart(_ start: @escaping () -> Void) {
++        if UserDefaults.standard.bool(forKey: TACallRecordButton.consentShownKey) {
++            start()
++            return
++        }
++        guard var presenter = self.window?.rootViewController else {
++            return
++        }
++        while let presented = presenter.presentedViewController {
++            presenter = presented
++        }
++        let alert = UIAlertController(
++            title: self.isArabic ? "تسجيل المكالمة" : "Record the call",
++            message: self.isArabic ? "خبّر الطرف الثاني قبل ما تسجّل. التسجيل بدون علمه ممنوع قانونياً بدول هواي. الملف ينحفظ على جهازك فقط." : "Tell the other person before you record. In many countries recording without their knowledge is illegal. The file is kept only on this device.",
++            preferredStyle: .alert
++        )
++        alert.addAction(UIAlertAction(title: self.isArabic ? "إلغاء" : "Cancel", style: .cancel))
++        alert.addAction(UIAlertAction(title: self.isArabic ? "ابدأ التسجيل" : "Start recording", style: .default, handler: { _ in
++            UserDefaults.standard.set(true, forKey: TACallRecordButton.consentShownKey)
++            start()
++        }))
++        presenter.present(alert, animated: true)
++    }
++}
+diff --git a/submodules/TelegramCore/Sources/State/Core/SyncCoreReadStateExecutors.swift b/submodules/TelegramCore/Sources/State/Core/SyncCoreReadStateExecutors.swift
+index 737a85f..39dddce 100644
+--- a/submodules/TelegramCore/Sources/State/Core/SyncCoreReadStateExecutors.swift
++++ b/submodules/TelegramCore/Sources/State/Core/SyncCoreReadStateExecutors.swift
+@@ -2,6 +2,8 @@ import Foundation
+ import Postbox
+ import SwiftSignalKit
+ internal import TelegramApi
++// MARK: TA PLUS
++import SGSimpleSettings
+ import MtProtoKit
+ 
+ // The read state's machine's executors on the core path (M6a, `docs/state-sync.md`, "The core path"). A slot is a chat
+@@ -139,6 +141,10 @@ private func syncCorePeerReadPush(postbox: Postbox, network: Network, peerId: Pe
+             return .single(.pushed(content: SyncCoreReadStateAnswerBox(.nothing)))
+         }
+         let pushed = SyncCoreReadStateAnswerBox(.pushed(namespace: namespace, state: readState))
++        // MARK: TA PLUS: read on this device only, the server is not told.
++        if SGSimpleSettings.shared.taGhostMessages {
++            return .single(.pushed(content: pushed))
++        }
+         let sent: Signal<Void, SyncCoreRequestError>
+         if peerId.namespace == Namespaces.Peer.SecretChat {
+             // A read date of zero (nothing read yet, or a push no read accompanied) is not one the server takes
+diff --git a/submodules/TelegramCore/Sources/State/ManagedAccountPresence.swift b/submodules/TelegramCore/Sources/State/ManagedAccountPresence.swift
+index 7256668..0ccfeb1 100644
+--- a/submodules/TelegramCore/Sources/State/ManagedAccountPresence.swift
++++ b/submodules/TelegramCore/Sources/State/ManagedAccountPresence.swift
+@@ -1,5 +1,7 @@
+ import Foundation
+ internal import TelegramApi
++// MARK: TA PLUS
++import SGSimpleSettings
+ import Postbox
+ import SwiftSignalKit
+ import MtProtoKit
+@@ -53,7 +55,8 @@ private final class AccountPresenceManagerImpl {
+             }, queue: self.queue)
+             self.onlineTimer = timer
+             timer.start()
+-            request = self.network.request(Api.functions.account.updateStatus(offline: .boolFalse))
++            // MARK: TA PLUS: the timer keeps running, so switching ghost mode takes effect within 30 seconds.
++            request = self.network.request(Api.functions.account.updateStatus(offline: SGSimpleSettings.shared.taGhostOnline ? .boolTrue : .boolFalse))
+         } else {
+             self.onlineTimer?.invalidate()
+             self.onlineTimer = nil
+diff --git a/submodules/TelegramCore/Sources/State/ManagedLocalInputActivities.swift b/submodules/TelegramCore/Sources/State/ManagedLocalInputActivities.swift
+index e8e0887..d319d08 100644
+--- a/submodules/TelegramCore/Sources/State/ManagedLocalInputActivities.swift
++++ b/submodules/TelegramCore/Sources/State/ManagedLocalInputActivities.swift
+@@ -2,6 +2,8 @@ import Foundation
+ import Postbox
+ import SwiftSignalKit
+ internal import TelegramApi
++// MARK: TA PLUS
++import SGSimpleSettings
+ import MtProtoKit
+ 
+ 
+@@ -147,6 +149,15 @@ private func requestActivity(postbox: Postbox, network: Network, accountPeerId:
+             if peerId == accountPeerId {
+                 return .complete()
+             }
++            // MARK: TA PLUS
++            if SGSimpleSettings.shared.taGhostTyping {
++                switch activity {
++                case .speakingInGroupCall:
++                    break
++                default:
++                    return .complete()
++                }
++            }
+             if let channel = peer as? TelegramChannel, case .broadcast = channel.info {
+                 if let activity = activity {
+                     switch activity {
+diff --git a/submodules/TelegramCore/Sources/State/ManagedSynchronizeViewStoriesOperations.swift b/submodules/TelegramCore/Sources/State/ManagedSynchronizeViewStoriesOperations.swift
+index 342fef3..3baf76c 100644
+--- a/submodules/TelegramCore/Sources/State/ManagedSynchronizeViewStoriesOperations.swift
++++ b/submodules/TelegramCore/Sources/State/ManagedSynchronizeViewStoriesOperations.swift
+@@ -2,6 +2,8 @@ import Foundation
+ import Postbox
+ import SwiftSignalKit
+ internal import TelegramApi
++// MARK: TA PLUS
++import SGSimpleSettings
+ import MtProtoKit
+ 
+ private final class ManagedSynchronizeViewStoriesOperationsHelper {
+@@ -133,6 +135,10 @@ func managedSynchronizeViewStoriesOperations(postbox: Postbox, network: Network,
+ }
+ 
+ private func pushStoriesAreSeen(postbox: Postbox, network: Network, stateManager: AccountStateManager, peer: Peer, operation: SynchronizeViewStoriesOperation, once: SyncCoreOutboxAttempt? = nil) -> Signal<Void, NoError> {
++    // MARK: TA PLUS
++    if SGSimpleSettings.shared.taGhostStories {
++        return .complete()
++    }
+     guard let inputPeer = apiInputPeer(peer) else {
+         return .complete()
+     }
+diff --git a/submodules/TelegramCore/Sources/State/SynchronizePeerReadState.swift b/submodules/TelegramCore/Sources/State/SynchronizePeerReadState.swift
+index ab53700..088d110 100644
+--- a/submodules/TelegramCore/Sources/State/SynchronizePeerReadState.swift
++++ b/submodules/TelegramCore/Sources/State/SynchronizePeerReadState.swift
+@@ -1,6 +1,8 @@
+ import Foundation
+ import Postbox
+ internal import TelegramApi
++// MARK: TA PLUS
++import SGSimpleSettings
+ import SwiftSignalKit
+ 
+ 
+@@ -282,6 +284,10 @@ private func validatePeerReadState(network: Network, postbox: Postbox, stateMana
+ }
+ 
+ private func pushPeerReadState(network: Network, postbox: Postbox, stateManager: AccountStateManager, peerId: PeerId, readState: PeerReadState) -> Signal<PeerReadState, PeerReadStateValidationError> {
++    // MARK: TA PLUS: read on this device only, the server is not told.
++    if SGSimpleSettings.shared.taGhostMessages {
++        return .single(readState)
++    }
+     if peerId.namespace == Namespaces.Peer.SecretChat {
+         // Decide whether a request is needed before looking the peer up: inputSecretChat fails
+         // with .retry when the peer is not a TelegramSecretChat, which would respin an operation
+diff --git a/submodules/TelegramCore/Sources/TelegramEngine/Messages/Stories.swift b/submodules/TelegramCore/Sources/TelegramEngine/Messages/Stories.swift
+index 1974dca..5b3296c 100644
+--- a/submodules/TelegramCore/Sources/TelegramEngine/Messages/Stories.swift
++++ b/submodules/TelegramCore/Sources/TelegramEngine/Messages/Stories.swift
+@@ -2,6 +2,8 @@ import Foundation
+ import SwiftSignalKit
+ import Postbox
+ internal import TelegramApi
++// MARK: TA PLUS
++import SGSimpleSettings
+ 
+ public enum EngineStoryInputMedia {
+     case image(dimensions: PixelDimensions, data: Data, stickers: [TelegramMediaFile])
+@@ -2109,6 +2111,10 @@ func _internal_deleteStories(account: Account, peerId: PeerId, ids: [Int32]) ->
+ 
+ func _internal_markStoryAsSeen(account: Account, peerId: PeerId, id: Int32, asPinned: Bool) -> Signal<Never, NoError> {
+     if asPinned {
++        // MARK: TA PLUS
++        if SGSimpleSettings.shared.taGhostStories {
++            return .complete()
++        }
+         return account.postbox.transaction { transaction -> Api.InputPeer? in
+             return transaction.getPeer(peerId).flatMap(apiInputPeer)
+         }
+diff --git a/submodules/TelegramUI/Sources/AppDelegate.swift b/submodules/TelegramUI/Sources/AppDelegate.swift
+index d7067d2..5723727 100644
+--- a/submodules/TelegramUI/Sources/AppDelegate.swift
++++ b/submodules/TelegramUI/Sources/AppDelegate.swift
+@@ -595,7 +595,14 @@ private func extractAccountManagerState(records: AccountRecordsView<TelegramAcco
+             BuildConfig.keychainAccessGroup(baseAppBundleId: baseAppBundleId)
+         })
+         NSLog("[SG.Launch] Resolving app-group container") // MARK: Swiftgram
+-        let maybeAppGroupUrl = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: appGroupName)
++        var maybeAppGroupUrl = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: appGroupName)
++        // MARK: TA PLUS: a sideloading signer may rename or drop the app group; the app then keeps its data in its own
++        // container (extensions cannot read it there).
++        if maybeAppGroupUrl == nil, let supportUrl = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first {
++            let fallbackUrl = supportUrl.appendingPathComponent("TAPlusContainer", isDirectory: true)
++            try? FileManager.default.createDirectory(at: fallbackUrl, withIntermediateDirectories: true, attributes: nil)
++            maybeAppGroupUrl = fallbackUrl
++        }
+         NSLog("[SG.Launch] App-group container resolved: \(maybeAppGroupUrl != nil)") // MARK: Swiftgram
+         
+         let buildConfig = BuildConfig(baseAppBundleId: baseAppBundleId)
+diff --git a/submodules/TelegramVoip/Sources/OngoingCallContext.swift b/submodules/TelegramVoip/Sources/OngoingCallContext.swift
+index 4500904..62783ea 100644
+--- a/submodules/TelegramVoip/Sources/OngoingCallContext.swift
++++ b/submodules/TelegramVoip/Sources/OngoingCallContext.swift
+@@ -902,6 +902,12 @@ public final class OngoingCallContext {
+             self.impl.stop()
+         }
+         
++        // MARK: TA PLUS
++        /// A copy of the call's 16-bit audio (samples, sample rate, channels, is the microphone's), on the audio threads.
++        public func setAudioTap(_ f: ((Data, Int32, Int32, Bool) -> Void)?) {
++            self.impl.setAudioTap(f)
++        }
++        
+         public func setTone(tone: Tone?) {
+             self.impl.setTone(tone.flatMap { tone in
+                 CallAudioTone(samples: tone.samples, sampleRate: tone.sampleRate, loopCount: tone.loopCount)
+diff --git a/submodules/TgVoipWebrtc/PublicHeaders/TgVoipWebrtc/OngoingCallThreadLocalContext.h b/submodules/TgVoipWebrtc/PublicHeaders/TgVoipWebrtc/OngoingCallThreadLocalContext.h
+index f49ffff..ffcf3be 100644
+--- a/submodules/TgVoipWebrtc/PublicHeaders/TgVoipWebrtc/OngoingCallThreadLocalContext.h
++++ b/submodules/TgVoipWebrtc/PublicHeaders/TgVoipWebrtc/OngoingCallThreadLocalContext.h
+@@ -79,6 +79,10 @@
+ 
+ - (void)setTone:(CallAudioTone * _Nullable)tone;
+ 
++// MARK: TA PLUS
++/// Hands over a copy of the call's 16-bit audio, the microphone's and the played one, on the audio threads. nil ends it.
++- (void)setAudioTap:(void (^ _Nullable)(NSData * _Nonnull pcm, int32_t sampleRate, int32_t channels, bool isMicrophone))audioTap;
++
+ /// Stops the real device for good and ignores every later activation change.
+ - (void)stop;
+ 
+diff --git a/submodules/TgVoipWebrtc/Sources/OngoingCallThreadLocalContext.mm b/submodules/TgVoipWebrtc/Sources/OngoingCallThreadLocalContext.mm
+index 107af84..847ee5c 100644
+--- a/submodules/TgVoipWebrtc/Sources/OngoingCallThreadLocalContext.mm
++++ b/submodules/TgVoipWebrtc/Sources/OngoingCallThreadLocalContext.mm
+@@ -170,6 +170,28 @@ public:
+         _mixer.setTransportActive(audioCallback, isActive);
+     }
+ 
++    // MARK: TA PLUS: a copy of the call's 16-bit audio, for the call recording the user starts.
++    typedef void (^TAAudioTap)(NSData * _Nonnull pcm, int32_t sampleRate, int32_t channels, bool isMicrophone);
++
++    void setAudioTap(TAAudioTap tap) {
++        webrtc::MutexLock lock(&_audioTapMutex);
++        _audioTap = tap;
++    }
++
++    void emitAudioTap(const void *samples, size_t frames, size_t channels, uint32_t sampleRate, bool isMicrophone) {
++        TAAudioTap tap = nil;
++        {
++            webrtc::MutexLock lock(&_audioTapMutex);
++            tap = _audioTap;
++        }
++        if (tap == nil || samples == nullptr || frames == 0 || channels == 0) {
++            return;
++        }
++        @autoreleasepool {
++            tap([NSData dataWithBytes:samples length:frames * channels * sizeof(int16_t)], (int32_t)sampleRate, (int32_t)channels, isMicrophone);
++        }
++    }
++
+     virtual int32_t RegisterAudioCallback(webrtc::AudioTransport *audioCallback) override {
+         return 0;
+     }
+@@ -477,6 +499,7 @@ public:
+         bool keyPressed,
+         uint32_t& newMicLevel
+     ) override {
++        emitAudioTap(audioSamples, nSamples, nChannels, samplesPerSec, true); // MARK: TA PLUS
+         _mixer.forEachTransport([&](webrtc::AudioTransport *transport) {
+             transport->RecordedDataIsAvailable(
+                 audioSamples,
+@@ -507,6 +530,7 @@ public:
+         uint32_t& newMicLevel,
+         std::optional<int64_t> estimatedCaptureTimeNS
+     ) override {
++        emitAudioTap(audioSamples, nSamples, nChannels, samplesPerSec, true); // MARK: TA PLUS
+         _mixer.forEachTransport([&](webrtc::AudioTransport *transport) {
+             transport->RecordedDataIsAvailable(
+                 audioSamples,
+@@ -536,7 +560,12 @@ public:
+         int64_t* elapsed_time_ms,
+         int64_t* ntp_time_ms
+     ) override {
+-        return _mixer.needMorePlayData(nSamples, nBytesPerSample, nChannels, samplesPerSec, audioSamples, nSamplesOut, elapsed_time_ms, ntp_time_ms);
++        const int32_t result = _mixer.needMorePlayData(nSamples, nBytesPerSample, nChannels, samplesPerSec, audioSamples, nSamplesOut, elapsed_time_ms, ntp_time_ms);
++        // MARK: TA PLUS
++        if (result == 0) {
++            emitAudioTap(audioSamples, nSamplesOut < nSamples ? nSamplesOut : nSamples, nChannels, samplesPerSec, false);
++        }
++        return result;
+     }
+ 
+     virtual void PullRenderData(
+@@ -666,6 +695,9 @@ public:
+ private:
+     bool _isStarted = false;
+     tgcalls_ios::SharedAudioDeviceMixer _mixer;
++    // MARK: TA PLUS
++    webrtc::Mutex _audioTapMutex;
++    TAAudioTap _audioTap = nil;
+ };
+ 
+ class WrappedChildAudioDeviceModule : public tgcalls::DefaultWrappedAudioDeviceModule {
+@@ -879,6 +911,19 @@ static std::atomic<bool> sharedCallAudioDeviceLegacyBehavior{false};
+     });
+ }
+ 
++// MARK: TA PLUS
++- (void)setAudioTap:(void (^ _Nullable)(NSData * _Nonnull pcm, int32_t sampleRate, int32_t channels, bool isMicrophone))audioTap {
++    void (^tap)(NSData *, int32_t, int32_t, bool) = [audioTap copy];
++    _audioDeviceModule->perform([tap](tgcalls::SharedAudioDeviceModule *audioDeviceModule) {
++        #ifdef WEBRTC_IOS
++        WrappedAudioDeviceModuleIOS *deviceModule = (WrappedAudioDeviceModuleIOS *)audioDeviceModule->audioDeviceModule().get();
++        if (deviceModule) {
++            deviceModule->setAudioTap(tap);
++        }
++        #endif
++    });
++}
++
+ - (std::shared_ptr<tgcalls::ThreadLocalObject<tgcalls::SharedAudioDeviceModule>>)getAudioDeviceModule {
+     return _audioDeviceModule;
+ }
