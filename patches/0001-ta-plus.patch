@@ -1,3 +1,53 @@
+diff --git a/Swiftgram/SGItemListUI/Sources/SGItemListUI.swift b/Swiftgram/SGItemListUI/Sources/SGItemListUI.swift
+index d04e634..53de9ec 100644
+--- a/Swiftgram/SGItemListUI/Sources/SGItemListUI.swift
++++ b/Swiftgram/SGItemListUI/Sources/SGItemListUI.swift
+@@ -55,6 +55,9 @@ public final class SGItemListArguments<BoolSetting: Hashable, SliderSetting: Has
+     let openDisclosureLink: (DisclosureLink) -> Void
+     let action: (ActionType) -> Void
+     let searchInput: (String) -> Void
++    // MARK: TA PLUS
++    let boolIcon: (BoolSetting) -> UIImage?
++    let disclosureIcon: (DisclosureLink) -> UIImage?
+ 
+     
+     public init(
+@@ -65,7 +68,9 @@ public final class SGItemListArguments<BoolSetting: Hashable, SliderSetting: Has
+         setOneFromManyValue: @escaping (OneFromManySetting) -> Void = { _ in },
+         openDisclosureLink: @escaping (DisclosureLink) -> Void = { _ in},
+         action: @escaping (ActionType) -> Void = { _ in },
+-        searchInput: @escaping (String) -> Void = { _ in }
++        searchInput: @escaping (String) -> Void = { _ in },
++        boolIcon: @escaping (BoolSetting) -> UIImage? = { _ in return nil },
++        disclosureIcon: @escaping (DisclosureLink) -> UIImage? = { _ in return nil }
+     ) {
+         self.context = context
+         //
+@@ -75,6 +80,8 @@ public final class SGItemListArguments<BoolSetting: Hashable, SliderSetting: Has
+         self.openDisclosureLink = openDisclosureLink
+         self.action = action
+         self.searchInput = searchInput
++        self.boolIcon = boolIcon
++        self.disclosureIcon = disclosureIcon
+     }
+ }
+ 
+@@ -185,13 +192,13 @@ public enum SGItemListUIEntry<Section: SGItemListSection, BoolSetting: Hashable,
+             return ItemListSectionHeaderItem(presentationData: presentationData, text: string, badge: badge, sectionId: self.section)
+             
+         case let .toggle(_, _, setting, value, text, enabled):
+-            return ItemListSwitchItem(presentationData: presentationData, systemStyle: .glass, title: text, value: value, enabled: enabled, maximumNumberOfLines: 0, sectionId: self.section, style: .blocks, updated: { value in
++            return ItemListSwitchItem(presentationData: presentationData, systemStyle: .glass, icon: arguments.boolIcon(setting), title: text, value: value, enabled: enabled, maximumNumberOfLines: 0, sectionId: self.section, style: .blocks, updated: { value in
+                 arguments.setBoolValue(setting, value)
+             })
+         case let .notice(_, _, string):
+             return ItemListTextItem(presentationData: presentationData, text: .markdown(string), sectionId: self.section)
+         case let .disclosure(_, _, link, text):
+-            return ItemListDisclosureItem(presentationData: presentationData, systemStyle: .glass, title: text, label: "", sectionId: self.section, style: .blocks) {
++            return ItemListDisclosureItem(presentationData: presentationData, systemStyle: .glass, icon: arguments.disclosureIcon(link), title: text, label: "", sectionId: self.section, style: .blocks) {
+                 arguments.openDisclosureLink(link)
+             }
+         case let .percentageSlider(_, _, setting, value):
 diff --git a/Swiftgram/SGPeerInfoRows/Sources/SGPeerInfoRows.swift b/Swiftgram/SGPeerInfoRows/Sources/SGPeerInfoRows.swift
 index fabaaf4..3207bb3 100644
 --- a/Swiftgram/SGPeerInfoRows/Sources/SGPeerInfoRows.swift
@@ -16888,7 +16938,7 @@ literal 0
 HcmV?d00001
 
 diff --git a/Swiftgram/SGSettingsUI/Sources/SGSettingsController.swift b/Swiftgram/SGSettingsUI/Sources/SGSettingsController.swift
-index c34d79e..b43311d 100644
+index c34d79e..a9e941d 100644
 --- a/Swiftgram/SGSettingsUI/Sources/SGSettingsController.swift
 +++ b/Swiftgram/SGSettingsUI/Sources/SGSettingsController.swift
 @@ -29,6 +29,11 @@ import UndoUI
@@ -16917,7 +16967,7 @@ index c34d79e..b43311d 100644
  }
  
  private enum SGOneFromManySetting: String {
-@@ -134,6 +146,77 @@ private enum SGDisclosureLink: String {
+@@ -134,6 +146,127 @@ private enum SGDisclosureLink: String {
      case contentSettings
      case languageSettings
      case transcriptionSettings
@@ -16992,10 +17042,60 @@ index c34d79e..b43311d 100644
 +            return isArabic ? "إعدادات ثانية" : "Other Settings"
 +        }
 +    }
++}
++
++private func taIcon(for setting: SGBoolSetting) -> UIImage? {
++    switch setting {
++    case .taGhostMessages:
++        return taSettingsIcon("envelope.fill", 0x5e5ce6)
++    case .taGhostTyping:
++        return taSettingsIcon("keyboard", 0x5e5ce6)
++    case .taGhostOnline:
++        return taSettingsIcon("wifi.slash", 0x5e5ce6)
++    case .taGhostStories:
++        return taSettingsIcon("eye.slash.fill", 0x5e5ce6)
++    case .taCallRecording:
++        return taSettingsIcon("record.circle", 0xff3b30)
++    case .taStoryDownload:
++        return taSettingsIcon("square.and.arrow.down", 0xff9500)
++    default:
++        return nil
++    }
++}
++
++private func taIcon(for link: SGDisclosureLink) -> UIImage? {
++    switch link {
++    case .taStore:
++        return taSettingsIcon("star.fill", 0x0090cc)
++    case .taSubscribe:
++        return taSettingsIcon("cart.fill", 0x0090cc)
++    case .taWebsite:
++        return taSettingsIcon("safari.fill", 0x0090cc)
++    case .taCallRecordings:
++        return taSettingsIcon("waveform", 0xff3b30)
++    case .taPageGhost:
++        return taSettingsIcon("eye.slash.fill", 0x5e5ce6)
++    case .taPageStories:
++        return taSettingsIcon("play.circle.fill", 0xff9500)
++    case .taPageCalls:
++        return taSettingsIcon("phone.fill", 0x34c759)
++    case .taPageChats:
++        return taSettingsIcon("message.fill", 0x0090cc)
++    case .taPageAppearance:
++        return taSettingsIcon("square.grid.2x2.fill", 0xff2d55)
++    case .taPageMedia:
++        return taSettingsIcon("photo.fill", 0x30b0c7)
++    case .taPageTranslation:
++        return taSettingsIcon("globe", 0x007aff)
++    case .taPageOther:
++        return taSettingsIcon("gearshape.fill", 0x8e8e93)
++    default:
++        return nil
++    }
  }
  
  private struct PeerNameColorScreenState: Equatable {
-@@ -147,7 +230,7 @@ private struct SGSettingsControllerState: Equatable {
+@@ -147,7 +280,7 @@ private struct SGSettingsControllerState: Equatable {
  
  private typealias SGControllerEntry = SGItemListUIEntry<SGControllerSection, SGBoolSetting, SGSliderSetting, SGOneFromManySetting, SGDisclosureLink, AnyHashable>
  
@@ -17004,7 +17104,7 @@ index c34d79e..b43311d 100644
      
      let lang = presentationData.strings.baseLanguageCode
      let strings = presentationData.strings
-@@ -159,6 +242,36 @@ private func SGControllerEntries(presentationData: PresentationData, callListSet
+@@ -159,6 +292,36 @@ private func SGControllerEntries(presentationData: PresentationData, callListSet
      entries.append(.searchInput(id: id.count, section: .search, title: NSAttributedString(string: "🔍"), text: state.searchQuery ?? "", placeholder: strings.Common_Search))
      
      
@@ -17041,7 +17141,16 @@ index c34d79e..b43311d 100644
      if SGSimpleSettings.shared.canUseNY {
          entries.append(.header(id: id.count, section: .trending, text: i18n("Settings.NY.Header", lang), badge: newStr))
          entries.append(.toggle(id: id.count, section: .trending, settingName: .nyStyleSnow, value: SGSimpleSettings.shared.nyStyle == SGSimpleSettings.NYStyle.snow.rawValue, text: i18n("Settings.NY.Style.snow", lang), enabled: true))
-@@ -341,16 +454,26 @@ private func SGControllerEntries(presentationData: PresentationData, callListSet
+@@ -248,7 +411,7 @@ private func SGControllerEntries(presentationData: PresentationData, callListSet
+     entries.append(.notice(id: id.count, section: .voiceMessages, text: i18n("Settings.forceBuiltInMic.Notice", lang)))
+ 
+     entries.append(.header(id: id.count, section: .calls, text: strings.Calls_TabTitle.uppercased(), badge: nil))
+-    entries.append(.toggle(id: id.count, section: .calls, settingName: .enableVoipTcp, value: experimentalUISettings.enableVoipTcp, text: "Force TCP", enabled: true))
++    entries.append(.toggle(id: id.count, section: .calls, settingName: .enableVoipTcp, value: experimentalUISettings.enableVoipTcp, text: isArabic ? "فرض استخدام TCP" : "Force TCP", enabled: true))
+     entries.append(.notice(id: id.count, section: .calls, text: "Common.KnowWhatYouDo".i18n(lang)))
+     
+     entries.append(.header(id: id.count, section: .photo, text: strings.NetworkUsageSettings_MediaImageDataSection, badge: nil))
+@@ -341,16 +504,26 @@ private func SGControllerEntries(presentationData: PresentationData, callListSet
      entries.append(.notice(id: id.count, section: .other, text: i18n("Settings.HidePhoneInSettingsUI.Notice", lang)))
      entries.append(.toggle(id: id.count, section: .other, settingName: .hideAccountInNotifications, value: SGSimpleSettings.shared.hideAccountInNotifications, text: i18n("Settings.HideAccountInNotifications", lang), enabled: true))
      
@@ -17069,7 +17178,7 @@ index c34d79e..b43311d 100644
      
      let initialState = SGSettingsControllerState()
      let statePromise = ValuePromise(initialState, ignoreRepeated: true)
-@@ -519,6 +642,19 @@ public func sgSettingsController(context: AccountContext/*, focusOnItemTag: Int?
+@@ -519,6 +692,19 @@ public func sgSettingsController(context: AccountContext/*, focusOnItemTag: Int?
              SGSimpleSettings.shared.hideChannelBottomButton = !value
          case .secondsInMessages:
              SGSimpleSettings.shared.secondsInMessages = value
@@ -17089,7 +17198,7 @@ index c34d79e..b43311d 100644
          case .confirmCalls:
              SGSimpleSettings.shared.confirmCalls = value
          case .swipeForVideoPIP:
-@@ -696,6 +832,35 @@ public func sgSettingsController(context: AccountContext/*, focusOnItemTag: Int?
+@@ -696,6 +882,35 @@ public func sgSettingsController(context: AccountContext/*, focusOnItemTag: Int?
                          action: { _ in return false }
                      ), nil)
                  }
@@ -17125,7 +17234,18 @@ index c34d79e..b43311d 100644
              case .contentSettings:
                  let _ = (getSGSettingsURL(context: context) |> deliverOnMainQueue).start(next: { [weak context] url in
                      guard let strongContext = context else {
-@@ -734,9 +899,9 @@ public func sgSettingsController(context: AccountContext/*, focusOnItemTag: Int?
+@@ -710,6 +925,10 @@ public func sgSettingsController(context: AccountContext/*, focusOnItemTag: Int?
+             updatedState.searchQuery = searchQuery
+             return updatedState
+         }
++    }, boolIcon: { setting in
++        return taIcon(for: setting)
++    }, disclosureIcon: { link in
++        return taIcon(for: link)
+     })
+     
+     let sharedData = context.sharedContext.accountManager.sharedData(keys: [ApplicationSpecificSharedDataKeys.callListSettings, ApplicationSpecificSharedDataKeys.experimentalUISettings])
+@@ -734,9 +953,9 @@ public func sgSettingsController(context: AccountContext/*, focusOnItemTag: Int?
          let callListSettings: CallListSettings = sharedData.entries[ApplicationSpecificSharedDataKeys.callListSettings]?.get(CallListSettings.self) ?? CallListSettings.defaultSettings
          let experimentalUISettings: ExperimentalUISettings = sharedData.entries[ApplicationSpecificSharedDataKeys.experimentalUISettings]?.get(ExperimentalUISettings.self) ?? ExperimentalUISettings.defaultSettings
          
@@ -17137,7 +17257,7 @@ index c34d79e..b43311d 100644
          
          // TODO(swiftgram): focusOnItemTag support
          /* var index = 0
-@@ -774,6 +939,13 @@ public func sgSettingsController(context: AccountContext/*, focusOnItemTag: Int?
+@@ -774,6 +993,13 @@ public func sgSettingsController(context: AccountContext/*, focusOnItemTag: Int?
  //    getNavigationControllerImpl = { [weak controller] in
  //        return controller?.navigationController as? NavigationController
  //    }
@@ -17153,15 +17273,16 @@ index c34d79e..b43311d 100644
              return
 diff --git a/Swiftgram/SGSettingsUI/Sources/TACallRecordingsController.swift b/Swiftgram/SGSettingsUI/Sources/TACallRecordingsController.swift
 new file mode 100644
-index 0000000..1bb547a
+index 0000000..477cc3d
 --- /dev/null
 +++ b/Swiftgram/SGSettingsUI/Sources/TACallRecordingsController.swift
-@@ -0,0 +1,98 @@
+@@ -0,0 +1,101 @@
 +// MARK: TA PLUS
 +import Foundation
 +import UIKit
 +import AVFoundation
 +import AVKit
++import Display
 +import SGSimpleSettings
 +
 +/// The list of call recordings: play, share, delete.
@@ -17198,6 +17319,7 @@ index 0000000..1bb547a
 +        if self.recordings.isEmpty {
 +            let label = UILabel()
 +            label.text = self.isArabic ? "ماكو تسجيلات بعد" : "No recordings yet"
++            label.font = Font.regular(17.0)
 +            label.textColor = .secondaryLabel
 +            label.textAlignment = .center
 +            self.tableView.backgroundView = label
@@ -17215,7 +17337,8 @@ index 0000000..1bb547a
 +        let url = self.recordings[indexPath.row]
 +        var content = cell.defaultContentConfiguration()
 +        content.text = url.deletingPathExtension().lastPathComponent
-+        content.image = UIImage(systemName: "waveform")
++        content.textProperties.font = Font.regular(16.0)
++        content.image = taSettingsIcon("waveform", 0xff3b30)
 +        if let attributes = try? FileManager.default.attributesOfItem(atPath: url.path), let size = attributes[.size] as? NSNumber {
 +            content.secondaryText = ByteCountFormatter.string(fromByteCount: size.int64Value, countStyle: .file)
 +        }
@@ -17255,12 +17378,50 @@ index 0000000..1bb547a
 +        return UISwipeActionsConfiguration(actions: [delete, share])
 +    }
 +}
+diff --git a/Swiftgram/SGSettingsUI/Sources/TASettingsIcon.swift b/Swiftgram/SGSettingsUI/Sources/TASettingsIcon.swift
+new file mode 100644
+index 0000000..a68463a
+--- /dev/null
++++ b/Swiftgram/SGSettingsUI/Sources/TASettingsIcon.swift
+@@ -0,0 +1,32 @@
++// MARK: TA PLUS
++import Foundation
++import UIKit
++import Display
++
++private let taSettingsIconCache = NSCache<NSString, UIImage>()
++
++/// A white symbol on a coloured tile, like the rows of the system's Settings.
++func taSettingsIcon(_ symbol: String, _ color: UInt32, side: CGFloat = 30.0) -> UIImage? {
++    let key = "\(symbol)_\(color)_\(side)" as NSString
++    if let cached = taSettingsIconCache.object(forKey: key) {
++        return cached
++    }
++    let configuration = UIImage.SymbolConfiguration(pointSize: side * 0.52, weight: .semibold)
++    guard let glyph = UIImage(systemName: symbol, withConfiguration: configuration)?.withTintColor(.white, renderingMode: .alwaysOriginal) else {
++        return nil
++    }
++    let size = CGSize(width: side, height: side)
++    let image = UIGraphicsImageRenderer(size: size).image { context in
++        UIBezierPath(roundedRect: CGRect(origin: CGPoint(), size: size), cornerRadius: side * 0.25).addClip()
++        let base = UIColor(rgb: color)
++        base.setFill()
++        context.fill(CGRect(origin: CGPoint(), size: size))
++        let colors = [UIColor(white: 1.0, alpha: 0.22).cgColor, UIColor(white: 1.0, alpha: 0.0).cgColor] as CFArray
++        if let gradient = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: colors, locations: [0.0, 1.0]) {
++            context.cgContext.drawLinearGradient(gradient, start: CGPoint(), end: CGPoint(x: 0.0, y: side), options: [])
++        }
++        glyph.draw(at: CGPoint(x: (side - glyph.size.width) * 0.5, y: (side - glyph.size.height) * 0.5))
++    }
++    taSettingsIconCache.setObject(image, forKey: key)
++    return image
++}
 diff --git a/Swiftgram/SGSettingsUI/Sources/TAStoreController.swift b/Swiftgram/SGSettingsUI/Sources/TAStoreController.swift
 new file mode 100644
-index 0000000..efe314f
+index 0000000..252e753
 --- /dev/null
 +++ b/Swiftgram/SGSettingsUI/Sources/TAStoreController.swift
-@@ -0,0 +1,203 @@
+@@ -0,0 +1,297 @@
 +// MARK: TA PLUS
 +import Foundation
 +import UIKit
@@ -17313,11 +17474,14 @@ index 0000000..efe314f
 +    }
 +}
 +
-+/// The store's page: whose version this is, how to subscribe, what is in it, and the credits.
++/// The store's page: whose version this is, what is in it, how to subscribe, and the credits.
 +final class TAStoreController: UIViewController {
 +    private let isArabic: Bool
 +    private let openUrl: (String) -> Void
 +    private let openChat: () -> Void
++
++    private let stack = UIStackView()
++    private var didAnimateIn = false
 +
 +    init(isArabic: Bool, openUrl: @escaping (String) -> Void, openChat: @escaping () -> Void) {
 +        self.isArabic = isArabic
@@ -17333,6 +17497,14 @@ index 0000000..efe314f
 +        fatalError("init(coder:) has not been implemented")
 +    }
 +
++    private var direction: UISemanticContentAttribute {
++        return self.isArabic ? .forceRightToLeft : .forceLeftToRight
++    }
++
++    private var alignment: NSTextAlignment {
++        return self.isArabic ? .right : .left
++    }
++
 +    private func text(_ arabic: String, _ english: String) -> String {
 +        return self.isArabic ? arabic : english
 +    }
@@ -17341,127 +17513,210 @@ index 0000000..efe314f
 +        super.viewDidLoad()
 +
 +        self.view.backgroundColor = TAStore.background
-+        self.view.semanticContentAttribute = self.isArabic ? .forceRightToLeft : .forceLeftToRight
 +
-+        let stack = UIStackView()
-+        stack.axis = .vertical
-+        stack.spacing = 14.0
-+        stack.translatesAutoresizingMaskIntoConstraints = false
++        self.stack.axis = .vertical
++        self.stack.spacing = 28.0
++        self.stack.translatesAutoresizingMaskIntoConstraints = false
 +
 +        let scrollView = UIScrollView()
++        scrollView.alwaysBounceVertical = true
 +        scrollView.translatesAutoresizingMaskIntoConstraints = false
-+        scrollView.addSubview(stack)
++        scrollView.addSubview(self.stack)
 +        self.view.addSubview(scrollView)
++
++        let buyButton = self.button(self.text("اشتري البلس من \u{2066}@kkakk\u{2069}", "Buy Plus from @kkakk"), prominent: true, action: { [weak self] in
++            guard let self else {
++                return
++            }
++            let openChat = self.openChat
++            self.dismiss(animated: true, completion: openChat)
++        })
++        buyButton.translatesAutoresizingMaskIntoConstraints = false
++        self.view.addSubview(buyButton)
++
++        let closeButton = UIButton(type: .close, primaryAction: UIAction(handler: { [weak self] _ in
++            self?.dismiss(animated: true)
++        }))
++        closeButton.translatesAutoresizingMaskIntoConstraints = false
++        self.view.addSubview(closeButton)
 +
 +        NSLayoutConstraint.activate([
 +            scrollView.topAnchor.constraint(equalTo: self.view.topAnchor),
 +            scrollView.bottomAnchor.constraint(equalTo: self.view.bottomAnchor),
 +            scrollView.leadingAnchor.constraint(equalTo: self.view.leadingAnchor),
 +            scrollView.trailingAnchor.constraint(equalTo: self.view.trailingAnchor),
-+            stack.topAnchor.constraint(equalTo: scrollView.contentLayoutGuide.topAnchor, constant: 36.0),
-+            stack.bottomAnchor.constraint(equalTo: scrollView.contentLayoutGuide.bottomAnchor, constant: -36.0),
-+            stack.leadingAnchor.constraint(equalTo: scrollView.frameLayoutGuide.leadingAnchor, constant: 20.0),
-+            stack.trailingAnchor.constraint(equalTo: scrollView.frameLayoutGuide.trailingAnchor, constant: -20.0)
++            self.stack.topAnchor.constraint(equalTo: scrollView.contentLayoutGuide.topAnchor, constant: 52.0),
++            self.stack.bottomAnchor.constraint(equalTo: scrollView.contentLayoutGuide.bottomAnchor, constant: -110.0),
++            self.stack.leadingAnchor.constraint(equalTo: scrollView.frameLayoutGuide.leadingAnchor, constant: 24.0),
++            self.stack.trailingAnchor.constraint(equalTo: scrollView.frameLayoutGuide.trailingAnchor, constant: -24.0),
++            buyButton.leadingAnchor.constraint(equalTo: self.view.leadingAnchor, constant: 24.0),
++            buyButton.trailingAnchor.constraint(equalTo: self.view.trailingAnchor, constant: -24.0),
++            buyButton.bottomAnchor.constraint(equalTo: self.view.safeAreaLayoutGuide.bottomAnchor, constant: -12.0),
++            buyButton.heightAnchor.constraint(greaterThanOrEqualToConstant: 52.0),
++            closeButton.topAnchor.constraint(equalTo: self.view.safeAreaLayoutGuide.topAnchor, constant: 16.0),
++            closeButton.trailingAnchor.constraint(equalTo: self.view.trailingAnchor, constant: -16.0)
 +        ])
 +
++        self.stack.addArrangedSubview(self.header())
++        self.stack.addArrangedSubview(self.group([
++            self.row(symbol: "eye.slash.fill", color: 0x5e5ce6, title: self.text("وضع الشبح", "Ghost Mode"), subtitle: self.text("اقرأ الرسائل وشاهد القصص بدون ما تبيّن.", "Read messages and view stories without showing it.")),
++            self.row(symbol: "waveform", color: 0xff3b30, title: self.text("تسجيل المكالمات", "Call Recording"), subtitle: self.text("بضغطة من شاشة المكالمة، وينحفظ على جهازك.", "One tap on the call screen, kept on this device.")),
++            self.row(symbol: "square.and.arrow.down", color: 0xff9500, title: self.text("حفظ القصص", "Save Stories"), subtitle: self.text("للمعرض مباشرة، إذا صاحبها يسمح بالحفظ.", "Straight to Photos, when the owner allows it.")),
++            self.row(symbol: "globe", color: 0x007aff, title: self.text("ترجمة وتخصيص", "Translation and Interface"), subtitle: self.text("ترجم الرسائل ورتّب الواجهة على ذوقك.", "Translate messages and arrange the app your way."))
++        ]))
++        self.stack.addArrangedSubview(self.section(title: self.text("طريقة الاشتراك", "How to Subscribe"), content: self.group([
++            self.row(symbol: "1.circle.fill", color: 0x0090cc, title: self.text("راسل \u{2066}@kkakk\u{2069}", "Message @kkakk"), subtitle: self.text("واطلب اشتراك البلس.", "Ask for a Plus subscription.")),
++            self.row(symbol: "2.circle.fill", color: 0x0090cc, title: self.text("استلم مفتاح التفعيل", "Get your key"), subtitle: nil),
++            self.row(symbol: "3.circle.fill", color: 0x0090cc, title: self.text("افتح taplus.app بالسفاري", "Open taplus.app in Safari"), subtitle: self.text("من نفس الآيفون، وادخل على صفحة تفعيل المفتاح.", "On this iPhone, on the page to redeem a key.")),
++            self.row(symbol: "4.circle.fill", color: 0x0090cc, title: self.text("فعّل الاشتراك", "Activate"), subtitle: self.text("تعرّف على الجهاز، واكتب المفتاح وبياناتك.", "Detect your device, then enter the key and your details."))
++        ])))
++
++        let links = UIStackView(arrangedSubviews: [
++            self.button(self.text("عندي مفتاح", "I Have a Key"), prominent: false, action: { [weak self] in
++                self?.openUrl(TAStore.redeemUrl)
++            }),
++            self.button("taplus.app", prominent: false, action: { [weak self] in
++                self?.openUrl(TAStore.websiteUrl)
++            })
++        ])
++        links.spacing = 12.0
++        links.distribution = .fillEqually
++        links.semanticContentAttribute = self.direction
++        self.stack.addArrangedSubview(links)
++
++        let credits = UIStackView(arrangedSubviews: [
++            self.label(self.text("تطبيق غير رسمي يستخدم Telegram API، وما تابع لتيليجرام. مبني على Telegram iOS وSwiftgram، وكوده منشور.", "An unofficial app that uses the Telegram API and is not affiliated with Telegram. Built on Telegram iOS and Swiftgram; its code is published."), font: Font.regular(13.0), color: UIColor(white: 1.0, alpha: 0.5), alignment: .center),
++            self.linkButton(self.text("الكود المصدري", "Source Code"), action: { [weak self] in
++                self?.openUrl(TAStore.sourceUrl)
++            })
++        ])
++        credits.axis = .vertical
++        credits.spacing = 4.0
++        self.stack.addArrangedSubview(credits)
++
++        if !UIAccessibility.isReduceMotionEnabled {
++            for view in self.stack.arrangedSubviews {
++                view.alpha = 0.0
++                view.transform = CGAffineTransform(translationX: 0.0, y: 24.0)
++            }
++        }
++    }
++
++    override func viewDidAppear(_ animated: Bool) {
++        super.viewDidAppear(animated)
++
++        if self.didAnimateIn {
++            return
++        }
++        self.didAnimateIn = true
++        for (index, view) in self.stack.arrangedSubviews.enumerated() {
++            UIView.animate(withDuration: 0.6, delay: Double(index) * 0.06, usingSpringWithDamping: 0.86, initialSpringVelocity: 0.0, options: [.allowUserInteraction], animations: {
++                view.alpha = 1.0
++                view.transform = .identity
++            })
++        }
++    }
++
++    private func header() -> UIView {
 +        let logoView = UIImageView(image: UIImage(bundleImageName: "TAPlusLogo"))
 +        logoView.contentMode = .scaleAspectFill
 +        logoView.clipsToBounds = true
-+        logoView.layer.cornerRadius = 27.0
++        logoView.layer.cornerRadius = 24.0
 +        logoView.layer.cornerCurve = .continuous
-+        logoView.translatesAutoresizingMaskIntoConstraints = false
-+        let logoContainer = UIView()
-+        logoContainer.addSubview(logoView)
-+        NSLayoutConstraint.activate([
-+            logoView.widthAnchor.constraint(equalToConstant: 120.0),
-+            logoView.heightAnchor.constraint(equalToConstant: 120.0),
-+            logoView.centerXAnchor.constraint(equalTo: logoContainer.centerXAnchor),
-+            logoView.topAnchor.constraint(equalTo: logoContainer.topAnchor),
-+            logoView.bottomAnchor.constraint(equalTo: logoContainer.bottomAnchor)
-+        ])
-+        stack.addArrangedSubview(logoContainer)
-+        stack.addArrangedSubview(self.label("TA PLUS", size: 30.0, weight: .bold, color: .white, alignment: .center))
-+        stack.addArrangedSubview(self.label(self.text("النسخة حصريًا لمتجر TA PLUS", "This version is exclusive to the TA PLUS store"), size: 17.0, weight: .regular, color: UIColor(white: 1.0, alpha: 0.7), alignment: .center))
-+        stack.addArrangedSubview(self.button(self.text("اشتري البلس من \u{2066}@kkakk\u{2069}", "Buy Plus from @kkakk"), filled: true, action: { [weak self] in
-+            guard let self else {
-+                return
-+            }
-+            let openChat = self.openChat
-+            self.dismiss(animated: true, completion: openChat)
-+        }))
-+        stack.addArrangedSubview(self.button("taplus.app", filled: false, action: { [weak self] in
-+            self?.openUrl(TAStore.websiteUrl)
-+        }))
++        logoView.widthAnchor.constraint(equalToConstant: 104.0).isActive = true
++        logoView.heightAnchor.constraint(equalToConstant: 104.0).isActive = true
 +
-+        stack.addArrangedSubview(self.card(title: self.text("طريقة الاشتراك", "How to subscribe"), lines: self.isArabic ? [
-+            "1. راسل \u{2066}@kkakk\u{2069} واطلب اشتراك البلس.",
-+            "2. استلم مفتاح التفعيل.",
-+            "3. افتح taplus.app بالسفاري من نفس الآيفون، وادخل على صفحة تفعيل المفتاح.",
-+            "4. اضغط زر التعرف على الجهاز، واكتب المفتاح وبياناتك."
-+        ] : [
-+            "1. Message @kkakk and ask for a Plus subscription.",
-+            "2. Get your key.",
-+            "3. Open taplus.app in Safari on this iPhone and go to the page to redeem a key.",
-+            "4. Tap the button that detects your device, then enter the key and your details."
-+        ]))
-+        stack.addArrangedSubview(self.button(self.text("عندي مفتاح، تفعيل", "I have a key"), filled: false, action: { [weak self] in
-+            self?.openUrl(TAStore.redeemUrl)
-+        }))
-+        stack.addArrangedSubview(self.card(title: self.text("مميزات النسخة", "In this version"), lines: self.isArabic ? [
-+            "• وضع الشبح للرسائل والقصص",
-+            "• إخفاء الكتابة والظهور متصل",
-+            "• تسجيل المكالمات",
-+            "• حفظ القصص بالمعرض",
-+            "• ترجمة الرسائل وتخصيص الواجهة"
-+        ] : [
-+            "• Ghost mode for messages and stories",
-+            "• Hidden typing and online status",
-+            "• Call recording",
-+            "• Saving stories to Photos",
-+            "• Message translation and interface options"
-+        ]))
-+        stack.addArrangedSubview(self.label(self.text("تطبيق غير رسمي يستخدم Telegram API، وما تابع لتليگرام. مبني على Telegram iOS وSwiftgram، وكوده منشور.", "An unofficial app that uses the Telegram API and is not affiliated with Telegram. Built on Telegram iOS and Swiftgram; its code is published."), size: 13.0, weight: .regular, color: UIColor(white: 1.0, alpha: 0.5), alignment: .center))
-+        stack.addArrangedSubview(self.button(self.text("الكود المصدري", "Source code"), filled: false, action: { [weak self] in
-+            self?.openUrl(TAStore.sourceUrl)
-+        }))
++        let header = UIStackView(arrangedSubviews: [
++            logoView,
++            self.label("TA PLUS", font: Font.bold(34.0), color: .white, alignment: .center),
++            self.label(self.text("النسخة حصريًا لمتجر TA PLUS", "Exclusive to the TA PLUS store"), font: Font.regular(17.0), color: UIColor(white: 1.0, alpha: 0.65), alignment: .center)
++        ])
++        header.axis = .vertical
++        header.alignment = .center
++        header.spacing = 6.0
++        header.setCustomSpacing(16.0, after: logoView)
++        return header
 +    }
 +
-+    private func label(_ text: String, size: CGFloat, weight: UIFont.Weight, color: UIColor, alignment: NSTextAlignment) -> UILabel {
++    private func section(title: String, content: UIView) -> UIView {
++        let section = UIStackView(arrangedSubviews: [
++            self.label(title, font: Font.bold(22.0), color: .white, alignment: self.alignment),
++            content
++        ])
++        section.axis = .vertical
++        section.spacing = 12.0
++        return section
++    }
++
++    private func group(_ rows: [UIView]) -> UIView {
++        let group = UIStackView(arrangedSubviews: rows)
++        group.axis = .vertical
++        group.spacing = 18.0
++        group.isLayoutMarginsRelativeArrangement = true
++        group.layoutMargins = UIEdgeInsets(top: 18.0, left: 16.0, bottom: 18.0, right: 16.0)
++        group.backgroundColor = UIColor(white: 1.0, alpha: 0.07)
++        group.layer.cornerRadius = 26.0
++        group.layer.cornerCurve = .continuous
++        return group
++    }
++
++    private func row(symbol: String, color: UInt32, title: String, subtitle: String?) -> UIView {
++        let iconView = UIImageView(image: taSettingsIcon(symbol, color, side: 36.0))
++        iconView.setContentHuggingPriority(.required, for: .horizontal)
++        iconView.setContentCompressionResistancePriority(.required, for: .horizontal)
++
++        let texts = UIStackView(arrangedSubviews: [self.label(title, font: Font.semibold(17.0), color: .white, alignment: self.alignment)])
++        texts.axis = .vertical
++        texts.spacing = 2.0
++        if let subtitle {
++            texts.addArrangedSubview(self.label(subtitle, font: Font.regular(15.0), color: UIColor(white: 1.0, alpha: 0.6), alignment: self.alignment))
++        }
++
++        let row = UIStackView(arrangedSubviews: [iconView, texts])
++        row.alignment = .center
++        row.spacing = 14.0
++        row.semanticContentAttribute = self.direction
++        return row
++    }
++
++    private func label(_ text: String, font: UIFont, color: UIColor, alignment: NSTextAlignment) -> UILabel {
 +        let label = UILabel()
 +        label.text = text
-+        label.font = UIFont.systemFont(ofSize: size, weight: weight)
++        label.font = font
 +        label.textColor = color
 +        label.textAlignment = alignment
 +        label.numberOfLines = 0
 +        return label
 +    }
 +
-+    private func button(_ title: String, filled: Bool, action: @escaping () -> Void) -> UIButton {
-+        var configuration = UIButton.Configuration.filled()
-+        configuration.title = title
-+        configuration.baseBackgroundColor = filled ? TAStore.accent : UIColor(white: 1.0, alpha: 0.08)
-+        configuration.baseForegroundColor = filled ? TAStore.navy : .white
++    private func button(_ title: String, prominent: Bool, action: @escaping () -> Void) -> UIButton {
++        var configuration: UIButton.Configuration
++        if #available(iOS 26.0, *) {
++            configuration = prominent ? .prominentGlass() : .glass()
++        } else {
++            configuration = .filled()
++            configuration.baseBackgroundColor = prominent ? TAStore.accent : UIColor(white: 1.0, alpha: 0.1)
++        }
++        if prominent {
++            configuration.baseBackgroundColor = TAStore.accent
++        }
++        configuration.baseForegroundColor = prominent ? TAStore.navy : .white
 +        configuration.cornerStyle = .capsule
-+        configuration.contentInsets = NSDirectionalEdgeInsets(top: 14.0, leading: 20.0, bottom: 14.0, trailing: 20.0)
++        configuration.contentInsets = NSDirectionalEdgeInsets(top: 14.0, leading: 16.0, bottom: 14.0, trailing: 16.0)
++        configuration.attributedTitle = AttributedString(title, attributes: AttributeContainer([.font: Font.semibold(17.0)]))
 +        return UIButton(configuration: configuration, primaryAction: UIAction(handler: { _ in
++            UIImpactFeedbackGenerator(style: .light).impactOccurred()
 +            action()
 +        }))
 +    }
 +
-+    private func card(title: String, lines: [String]) -> UIView {
-+        let stack = UIStackView()
-+        stack.axis = .vertical
-+        stack.spacing = 8.0
-+        stack.isLayoutMarginsRelativeArrangement = true
-+        stack.layoutMargins = UIEdgeInsets(top: 16.0, left: 16.0, bottom: 16.0, right: 16.0)
-+        stack.backgroundColor = UIColor(white: 1.0, alpha: 0.06)
-+        stack.layer.cornerRadius = 20.0
-+        stack.layer.cornerCurve = .continuous
-+        stack.addArrangedSubview(self.label(title, size: 17.0, weight: .semibold, color: TAStore.accent, alignment: self.isArabic ? .right : .left))
-+        for line in lines {
-+            stack.addArrangedSubview(self.label(line, size: 15.0, weight: .regular, color: UIColor(white: 1.0, alpha: 0.85), alignment: self.isArabic ? .right : .left))
-+        }
-+        return stack
++    private func linkButton(_ title: String, action: @escaping () -> Void) -> UIButton {
++        var configuration = UIButton.Configuration.plain()
++        configuration.baseForegroundColor = TAStore.accent
++        configuration.attributedTitle = AttributedString(title, attributes: AttributeContainer([.font: Font.regular(13.0)]))
++        return UIButton(configuration: configuration, primaryAction: UIAction(handler: { _ in
++            action()
++        }))
 +    }
 +}
 diff --git a/Swiftgram/SGSimpleSettings/Sources/SimpleSettings.swift b/Swiftgram/SGSimpleSettings/Sources/SimpleSettings.swift
@@ -17568,8 +17823,55 @@ index 0000000..8a0a8df
 +        return files.filter { $0.pathExtension == self.fileExtension }.sorted(by: { $0.lastPathComponent > $1.lastPathComponent })
 +    }
 +}
+diff --git a/Swiftgram/SGStrings/Sources/LocalizationManager.swift b/Swiftgram/SGStrings/Sources/LocalizationManager.swift
+index 331586a..cb19aca 100644
+--- a/Swiftgram/SGStrings/Sources/LocalizationManager.swift
++++ b/Swiftgram/SGStrings/Sources/LocalizationManager.swift
+@@ -65,28 +65,8 @@ public class SGLocalizationManager {
+     }
+     
+     public func downloadLocale(_ locale: String) {
+-        #if DEBUG
+-        SGLogger.shared.log("Strings", "DEBUG ignoring locale download: \(locale)")
+-        if ({ return true }()) {
+-            return
+-        }
+-        #endif
+-        let sanitizedLocale = self.sanitizeLocale(locale)
+-        guard let url = URL(string: self.getStringsUrl(for: sanitizedLocale)) else {
+-            SGLogger.shared.log("Strings", "Invalid URL for locale: \(sanitizedLocale)")
+-            return
+-        }
+-        
+-        DispatchQueue.global(qos: .background).async {
+-            if let localeDict = NSDictionary(contentsOf: url) as? [String: String] {
+-                DispatchQueue.main.async {
+-                    self.webLocalizations[sanitizedLocale] = localeDict
+-                    SGLogger.shared.log("Strings", "Successfully downloaded locale \(sanitizedLocale)")
+-                }
+-            } else {
+-                SGLogger.shared.log("Strings", "Failed to download \(sanitizedLocale)")
+-            }
+-        }
++        // MARK: TA PLUS: the app's own texts are used. Upstream's would replace them.
++        SGLogger.shared.log("Strings", "Using the bundled texts for \(locale)")
+     }
+     
+     private func sanitizeLocale(_ locale: String) -> String {
+@@ -117,11 +97,6 @@ public class SGLocalizationManager {
+         }
+         return self.localizations[SGFallbackLocale]?[key]
+     }
+-
+-    private func getStringsUrl(for locale: String) -> String {
+-        return "https://raw.githubusercontent.com/Swiftgram/Telegram-iOS/master/Swiftgram/SGStrings/Strings/\(locale).lproj/SGLocalizable.strings"
+-    }
+-
+ }
+ 
+ public let i18n = SGLocalizationManager.shared.localizedString
 diff --git a/Swiftgram/SGStrings/Strings/ar.lproj/SGLocalizable.strings b/Swiftgram/SGStrings/Strings/ar.lproj/SGLocalizable.strings
-index 3297ca1..fa4a276 100644
+index 3297ca1..1fb4564 100644
 --- a/Swiftgram/SGStrings/Strings/ar.lproj/SGLocalizable.strings
 +++ b/Swiftgram/SGStrings/Strings/ar.lproj/SGLocalizable.strings
 @@ -15,7 +15,7 @@
@@ -17608,6 +17910,86 @@ index 3297ca1..fa4a276 100644
  
  /* Confirmation before making a Call */
  "CallConfirmation.Audio.Title" = "هل ترغب في إجراء مكالمة؟";
+@@ -157,3 +157,79 @@
+ "Settings.swipeForVideoPIP" = "فيديو PIP مع السحب";
+ "Settings.swipeForVideoPIP.Notice" = "إذا تم تمكينه، سيفتح سحب الفيديو في وضع الصورة في الصورة.";
+ "Settings.videoControlsInFooter" = "أزرار الفيديو بالأسفل";
++
++/* TA PLUS */
++"Telescope.PaidMediaConflict" = "ما يمكن بيع الفيديو الدائري كوسائط مدفوعة. أوقف إرساله كفيديو دائري أو احذف السعر، ثم حاول مرة ثانية.";
++"TelegramAds.Label" = "إعلان تيليجرام";
++"TelegramAds.RecommendedLabel" = "%@ · إعلان تيليجرام";
++"TelegramAds.About" = "عن إعلانات تيليجرام";
++"TelegramAds.Disclosure" = "هذا الإعلان من منصة إعلانات تيليجرام. لم يضفه TA PLUS، وتيليجرام لا يسمح لـ TA PLUS بإزالته.";
++"TelegramAds.ChannelTerms" = "[شروط Telegram API](https://core.telegram.org/api/terms#3-advertising-amp-monetization) تلزم كل التطبيقات غير الرسمية مثل TA PLUS بعرض الرسائل الإعلانية الرسمية في قنوات تيليجرام. التطبيقات المخالفة قد تُحذف من App Store.";
++"Settings.Tabs.ShowNews" = "إظهار تبويب الأخبار";
++"Settings.Tabs.HideNews" = "إخفاء تبويب الأخبار";
++"Settings.Tabs.SearchButton" = "زر البحث";
++"Settings.Tabs.WideTabBar" = "شريط تبويبات عريض";
++"Settings.Tabs.WideTabBar.Notice" = "يبقي شريط التبويبات بعرضه الكامل عند إخفاء بعض التبويبات.";
++"Settings.CompactMessagePreview" = "معاينة مختصرة للرسائل";
++"Settings.ChatList.Lines" = "أسطر قائمة المحادثات";
++"Settings.ChatList.Lines.1" = "سطر واحد";
++"Settings.ChatList.Lines.2" = "سطران";
++"Settings.ChatList.Lines.3" = "3 أسطر (الافتراضي)";
++"Settings.Translation.Backend" = "الخدمة";
++"Settings.Translation.Backend.default" = "تيليجرام";
++"Settings.Translation.Backend.gtranslate" = "ترجمة Google";
++"Settings.Translation.Backend.system" = "النظام";
++"Settings.Translation.Backend.Notice" = "سيستخدم TA PLUS خدمة %@ إذا لم تتوفر الخدمة المختارة.";
++"Settings.Transcription.Title" = "تحويل الصوت إلى نص";
++"Settings.Transcription.Unavailable" = "التحويل على الجهاز وتحميل اللغات غير متاحين حاليًا.";
++"Settings.ShowJoinDate" = "إظهار تاريخ الانضمام للمحادثة";
++"Common.UpdateOS" = "يلزم تحديث iOS";
++"Common.KnowWhatYouDo" = "غيّر هذه الإعدادات فقط إذا كنت تعرف عملها.";
++"Settings.GalleryCameraPreview" = "معاينة الكاميرا في المعرض";
++"Chat.DataCenter.LearnMore" = "اعرف المزيد عن مراكز بيانات تيليجرام";
++"Settings.showChannelBottomButton" = "الشريط السفلي في القنوات";
++"Settings.secondsInMessages" = "الثواني في وقت الرسائل";
++"Settings.CombinedMediaViewer" = "عارض وسائط موحّد";
++"Settings.CombinedMediaViewer.Notice" = "التنقل بالسحب بين الصور والفيديوهات والصور المتحركة معًا عند فتح وسائط المحادثة.";
++"SessionBackup.Title" = "النسخ الاحتياطي للحسابات";
++"SessionBackup.Sessions.Title" = "الجلسات";
++"SessionBackup.Actions.Backup" = "نسخ إلى Keychain";
++"SessionBackup.Actions.Restore" = "استعادة من Keychain";
++"SessionBackup.Actions.DeleteAll" = "حذف النسخة من Keychain";
++"SessionBackup.Actions.DeleteOne" = "حذف من النسخة";
++"SessionBackup.Actions.RemoveFromApp" = "إزالة من التطبيق";
++"SessionBackup.LastBackupAt" = "آخر نسخة: %@";
++"SessionBackup.RestoreOK" = "تم. الجلسات المستعادة: %@";
++"SessionBackup.LoggedIn" = "مسجّل الدخول";
++"SessionBackup.LoggedOut" = "مسجّل الخروج";
++"SessionBackup.DeleteAll.Title" = "حذف كل الجلسات؟";
++"SessionBackup.DeleteAll.Text" = "ستُحذف كل الجلسات من Keychain.\n\nلن يتم تسجيل خروج الحسابات من TA PLUS.";
++"SessionBackup.DeleteSingle.Title" = "حذف جلسة واحدة؟";
++"SessionBackup.DeleteSingle.Text" = "ستُحذف جلسة %@ من Keychain.\n\nلن يتم تسجيل خروج الحساب من TA PLUS.";
++"SessionBackup.RemoveFromApp.Title" = "إزالة الحساب من التطبيق؟";
++"SessionBackup.RemoveFromApp.Text" = "ستُزال جلسة %@ من TA PLUS! تبقى الجلسة فعّالة ويمكنك استعادتها لاحقًا.";
++"SessionBackup.Notice" = "الجلسات مشفّرة ومحفوظة في Keychain على الجهاز، ولا تغادر جهازك أبدًا.\n\nمهم: لاستعادة الجلسات على جهاز جديد أو بعد إعادة ضبط النظام، يجب تفعيل النسخ الاحتياطي المشفّر، وإلا فلن تنتقل بيانات Keychain.\n\nملاحظة: يمكن لتيليجرام أو لجهاز آخر إنهاء الجلسات.";
++"AuthorizationError.Notice" = "أنهى تيليجرام الجلسة الحالية.";
++"AuthorizationError.PossibleReasons" = "لا يذكر تيليجرام السبب، لكن قد يحدث هذا بسبب تغيير IP أو VPN بشكل متكرر، أو إنهاء الجلسة من جهاز آخر.";
++"MessageFilter.Title" = "فلتر الرسائل";
++"MessageFilter.SubTitle" = "قلّل التشتيت وظهور الرسائل التي تحتوي على الكلمات أدناه.\nالكلمات حساسة لحالة الأحرف.";
++"MessageFilter.Keywords.Title" = "الكلمات";
++"MessageFilter.InputPlaceholder" = "اكتب كلمة";
++"InputToolbar.Title" = "شريط التنسيق";
++"Notifications.MentionsAndReplies.Title" = "الإشارات والردود";
++"Notifications.PinnedMessages.Title" = "الرسائل المثبتة";
++"Notifications.MentionsAndReplies.value.default" = "الافتراضي";
++"Notifications.MentionsAndReplies.value.silenced" = "صامت";
++"Notifications.MentionsAndReplies.value.disabled" = "معطّل";
++"Notifications.PinnedMessages.value.default" = "الافتراضي";
++"Notifications.PinnedMessages.value.silenced" = "صامت";
++"Notifications.PinnedMessages.value.disabled" = "معطّل";
++"AppBadge.Title" = "شارة التطبيق";
++"AppBadge.Notice" = "تخصيص شارة التطبيق الظاهرة في لقطات الشاشة";
++"Settings.NY.Header" = "مؤثرات الأعياد";
++"Settings.NY.Style" = "النمط";
++"Settings.NY.Style.default" = "معطّل";
++"Settings.NY.Style.snow" = "ثلج";
++"Settings.NY.Style.lightning" = "أضواء";
++"Settings.NY.Notice" = "متاح لفترة محدودة!";
++"Settings.HideAccountInNotifications" = "إخفاء الحساب في الإشعارات";
 diff --git a/Swiftgram/SGStrings/Strings/en.lproj/SGLocalizable.strings b/Swiftgram/SGStrings/Strings/en.lproj/SGLocalizable.strings
 index 126fea7..7c43e08 100644
 --- a/Swiftgram/SGStrings/Strings/en.lproj/SGLocalizable.strings
@@ -52385,6 +52767,134 @@ index b692e0a..bfbbbf8 100644
  "NSContactsUsageDescription" = "Telegram will continuously upload your contacts to its heavily encrypted cloud servers to let you connect with your friends across all your devices.";
  "NSLocationWhenInUseUsageDescription" = "친구에게 회원님의 위치를 전송할 경우 위치를 지도에 표시하기 위해 텔레그램이 위치 정보에 접근할 수 있어야 합니다.";
  "NSLocationAlwaysUsageDescription" = "친구에게 회원님의 위치를 전송할 경우 위치를 지도에 표시하기 위해 텔레그램이 위치 정보에 접근할 수 있어야 합니다. 애플워치에 위치 전송을 위해서도 필요합니다.";
+diff --git a/submodules/Display/Source/Font.swift b/submodules/Display/Source/Font.swift
+index e53d8ae..05b05c8 100644
+--- a/submodules/Display/Source/Font.swift
++++ b/submodules/Display/Source/Font.swift
+@@ -1,5 +1,7 @@
+ import Foundation
+ import UIKit
++import CoreText
++import AppBundle // MARK: TA PLUS
+ 
+ public struct Font {
+     public enum Design {
+@@ -159,6 +161,48 @@ public struct Font {
+ 
+     private static let cache = Cache()
+     
++    // MARK: TA PLUS
++    /// The Arabic font, when the build has it. Its file is stored masked, because its licence does not allow
++    /// giving it out as a font file.
++    private static let arabicDescriptor: UIFontDescriptor? = {
++        guard let url = getAppBundle().url(forResource: "TAArabic", withExtension: "bin"), let masked = try? Data(contentsOf: url) else {
++            return nil
++        }
++        let mask = Array("TA PLUS / taplus.app".utf8)
++        var bytes = [UInt8](masked)
++        for i in 0 ..< bytes.count {
++            bytes[i] ^= mask[i % mask.count] &+ UInt8(truncatingIfNeeded: i / mask.count)
++        }
++        guard let provider = CGDataProvider(data: Data(bytes) as CFData), let font = CGFont(provider), let name = font.postScriptName as String? else {
++            return nil
++        }
++        guard CTFontManagerRegisterGraphicsFont(font, nil) else {
++            return nil
++        }
++        return UIFontDescriptor(fontAttributes: [.name: name])
++    }()
++    
++    /// Arabic letters come from the store's font, everything else stays in the system font.
++    private static func addingArabicFont(_ font: UIFont) -> UIFont {
++        guard let arabicDescriptor = self.arabicDescriptor else {
++            return font
++        }
++        return UIFont(descriptor: font.fontDescriptor.addingAttributes([.cascadeList: [arabicDescriptor]]), size: font.pointSize)
++    }
++    
++    private static func withArabicFont(_ name: String, size: CGFloat, _ font: @autoclosure () -> UIFont) -> UIFont {
++        if self.arabicDescriptor == nil {
++            return font()
++        }
++        let key = "ta_\(name)_\(size)"
++        if let cachedFont = self.cache.get(key) {
++            return cachedFont
++        }
++        let result = self.addingArabicFont(font())
++        self.cache.set(result, key: key)
++        return result
++    }
++    
+     public static func with(size: CGFloat, design: Design = .regular, weight: Weight = .regular, width: Width = .standard, traits: Traits = []) -> UIFont {
+         let key = "\(size)_\(design.key)_\(weight.key)_\(width.key)_\(traits.rawValue)"
+         
+@@ -223,7 +267,7 @@ public struct Font {
+             
+             let font: UIFont
+             if let updatedDescriptor = updatedDescriptor {
+-                font = UIFont(descriptor: updatedDescriptor, size: size)
++                font = design == .monospace ? UIFont(descriptor: updatedDescriptor, size: size) : self.addingArabicFont(UIFont(descriptor: updatedDescriptor, size: size)) // MARK: TA PLUS
+             } else {
+                 font = UIFont(descriptor: descriptor, size: size)
+             }
+@@ -289,20 +333,20 @@ public struct Font {
+     }
+     
+     public static func regular(_ size: CGFloat) -> UIFont {
+-        return UIFont.systemFont(ofSize: size)
++        return self.withArabicFont("regular", size: size, UIFont.systemFont(ofSize: size))
+     }
+     
+     public static func medium(_ size: CGFloat) -> UIFont {
+-        return UIFont.systemFont(ofSize: size, weight: UIFont.Weight.medium)
++        return self.withArabicFont("medium", size: size, UIFont.systemFont(ofSize: size, weight: UIFont.Weight.medium))
+     }
+     
+     public static func semibold(_ size: CGFloat) -> UIFont {
+-        return UIFont.systemFont(ofSize: size, weight: UIFont.Weight.semibold)
++        return self.withArabicFont("semibold", size: size, UIFont.systemFont(ofSize: size, weight: UIFont.Weight.semibold))
+     }
+     
+     public static func bold(_ size: CGFloat) -> UIFont {
+         if #available(iOS 8.2, *) {
+-            return UIFont.boldSystemFont(ofSize: size)
++            return self.withArabicFont("bold", size: size, UIFont.boldSystemFont(ofSize: size))
+         } else {
+             return CTFontCreateWithName("HelveticaNeue-Bold" as CFString, size, nil)
+         }
+@@ -313,12 +357,12 @@ public struct Font {
+     }
+     
+     public static func light(_ size: CGFloat) -> UIFont {
+-        return UIFont.systemFont(ofSize: size, weight: UIFont.Weight.light)
++        return self.withArabicFont("light", size: size, UIFont.systemFont(ofSize: size, weight: UIFont.Weight.light))
+     }
+     
+     public static func semiboldItalic(_ size: CGFloat) -> UIFont {
+         if let descriptor = UIFont.systemFont(ofSize: size).fontDescriptor.withSymbolicTraits([.traitBold, .traitItalic]) {
+-            return UIFont(descriptor: descriptor, size: size)
++            return self.withArabicFont("semiboldItalic", size: size, UIFont(descriptor: descriptor, size: size))
+         } else {
+             return UIFont.italicSystemFont(ofSize: size)
+         }
+@@ -326,7 +370,7 @@ public struct Font {
+     
+     public static func mediumItalic(_ size: CGFloat) -> UIFont {
+         if let descriptor = UIFont.systemFont(ofSize: size, weight: .medium).fontDescriptor.withSymbolicTraits([.traitItalic]) {
+-            return UIFont(descriptor: descriptor, size: size)
++            return self.withArabicFont("mediumItalic", size: size, UIFont(descriptor: descriptor, size: size))
+         } else {
+             return UIFont.italicSystemFont(ofSize: size)
+         }
+@@ -349,7 +393,7 @@ public struct Font {
+     }
+     
+     public static func italic(_ size: CGFloat) -> UIFont {
+-        return UIFont.italicSystemFont(ofSize: size)
++        return self.withArabicFont("italic", size: size, UIFont.italicSystemFont(ofSize: size))
+     }
+ }
+ 
 diff --git a/submodules/RMIntro/Sources/platform/ios/Resources/telegram_plane1@2x.png b/submodules/RMIntro/Sources/platform/ios/Resources/telegram_plane1@2x.png
 index 7260909f913243835528743d480afac346d3f0db..fa0a250bf7e852bf9beefcbed008c29c3205f541 100644
 GIT binary patch

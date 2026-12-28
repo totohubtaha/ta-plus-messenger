@@ -56,6 +56,19 @@ jobs:
           done
           git diff --cached --stat
 
+      - name: Add the Arabic font
+        env:
+          TA_FONT_KEY: ${{ secrets.TA_FONT_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "$TA_FONT_KEY" ] || [ ! -f assets/arabic-font.enc ]; then
+            echo "::warning::The Arabic font or TA_FONT_KEY is missing. The app is built with the system's Arabic font."
+            exit 0
+          fi
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -md sha256 -in assets/arabic-font.enc -out "$RUNNER_TEMP/arabic.otf" -pass env:TA_FONT_KEY
+          python3 scripts/add_font.py "$RUNNER_TEMP/arabic.otf" "$SOURCE_DIR"
+          rm "$RUNNER_TEMP/arabic.otf"
+
       - name: Restore the build cache
         uses: actions/cache/restore@v4
         with:
