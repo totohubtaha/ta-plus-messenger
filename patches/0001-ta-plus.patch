@@ -16888,7 +16888,7 @@ literal 0
 HcmV?d00001
 
 diff --git a/Swiftgram/SGSettingsUI/Sources/SGSettingsController.swift b/Swiftgram/SGSettingsUI/Sources/SGSettingsController.swift
-index c34d79e..979ac96 100644
+index c34d79e..6bff73e 100644
 --- a/Swiftgram/SGSettingsUI/Sources/SGSettingsController.swift
 +++ b/Swiftgram/SGSettingsUI/Sources/SGSettingsController.swift
 @@ -29,6 +29,9 @@ import UndoUI
@@ -16933,7 +16933,7 @@ index c34d79e..979ac96 100644
 +    let isArabic = lang.hasPrefix("ar")
 +    entries.append(.header(id: id.count, section: .taStore, text: isArabic ? "متجر TA PLUS" : "TA PLUS STORE", badge: nil))
 +    entries.append(.disclosure(id: id.count, section: .taStore, link: .taStore, text: isArabic ? "عن النسخة وطريقة الاشتراك" : "About and How to Subscribe"))
-+    entries.append(.disclosure(id: id.count, section: .taStore, link: .taSubscribe, text: isArabic ? "اشتري البلس من @kkakk" : "Buy Plus from @kkakk"))
++    entries.append(.disclosure(id: id.count, section: .taStore, link: .taSubscribe, text: isArabic ? "اشتري البلس من \u{2066}@kkakk\u{2069}" : "Buy Plus from @kkakk"))
 +    entries.append(.disclosure(id: id.count, section: .taStore, link: .taWebsite, text: "taplus.app"))
 +    entries.append(.notice(id: id.count, section: .taStore, text: isArabic ? "النسخة حصريًا لمتجر TA PLUS" : "This version is exclusive to the TA PLUS store"))
 +    entries.append(.header(id: id.count, section: .taGhost, text: isArabic ? "وضع الشبح" : "GHOST MODE", badge: nil))
@@ -17125,7 +17125,7 @@ index 0000000..1bb547a
 +}
 diff --git a/Swiftgram/SGSettingsUI/Sources/TAStoreController.swift b/Swiftgram/SGSettingsUI/Sources/TAStoreController.swift
 new file mode 100644
-index 0000000..ba3531e
+index 0000000..800a1fd
 --- /dev/null
 +++ b/Swiftgram/SGSettingsUI/Sources/TAStoreController.swift
 @@ -0,0 +1,201 @@
@@ -17250,7 +17250,7 @@ index 0000000..ba3531e
 +        stack.addArrangedSubview(logoContainer)
 +        stack.addArrangedSubview(self.label("TA PLUS", size: 30.0, weight: .bold, color: .white, alignment: .center))
 +        stack.addArrangedSubview(self.label(self.text("النسخة حصريًا لمتجر TA PLUS", "This version is exclusive to the TA PLUS store"), size: 17.0, weight: .regular, color: UIColor(white: 1.0, alpha: 0.7), alignment: .center))
-+        stack.addArrangedSubview(self.button(self.text("اشتري البلس من @kkakk", "Buy Plus from @kkakk"), filled: true, action: { [weak self] in
++        stack.addArrangedSubview(self.button(self.text("اشتري البلس من \u{2066}@kkakk\u{2069}", "Buy Plus from @kkakk"), filled: true, action: { [weak self] in
 +            guard let self else {
 +                return
 +            }
@@ -17262,7 +17262,7 @@ index 0000000..ba3531e
 +        }))
 +
 +        stack.addArrangedSubview(self.card(title: self.text("طريقة الاشتراك", "How to subscribe"), lines: self.isArabic ? [
-+            "1. راسل @kkakk واطلب اشتراك البلس.",
++            "1. راسل \u{2066}@kkakk\u{2069} واطلب اشتراك البلس.",
 +            "2. استلم مفتاح التفعيل.",
 +            "3. افتح taplus.app بالسفاري من نفس الآيفون، وادخل على صفحة تفعيل المفتاح.",
 +            "4. اضغط زر التعرف على الجهاز، واكتب المفتاح وبياناتك."
