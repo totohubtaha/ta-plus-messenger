@@ -16888,20 +16888,22 @@ literal 0
 HcmV?d00001
 
 diff --git a/Swiftgram/SGSettingsUI/Sources/SGSettingsController.swift b/Swiftgram/SGSettingsUI/Sources/SGSettingsController.swift
-index c34d79e..6bff73e 100644
+index c34d79e..b43311d 100644
 --- a/Swiftgram/SGSettingsUI/Sources/SGSettingsController.swift
 +++ b/Swiftgram/SGSettingsUI/Sources/SGSettingsController.swift
-@@ -29,6 +29,9 @@ import UndoUI
+@@ -29,6 +29,11 @@ import UndoUI
  
  private enum SGControllerSection: Int32, SGItemListSection {
      case search
 +    case taStore // MARK: TA PLUS
++    case taPages // MARK: TA PLUS
 +    case taGhost // MARK: TA PLUS
 +    case taCalls // MARK: TA PLUS
++    case taStories // MARK: TA PLUS
      case trending
      case content
      case tabs
-@@ -113,6 +116,12 @@ private enum SGBoolSetting: String {
+@@ -113,6 +118,13 @@ private enum SGBoolSetting: String {
      case videoControlsInFooter
      case combinedMediaViewer
      case hideAccountInNotifications
@@ -16911,10 +16913,11 @@ index c34d79e..6bff73e 100644
 +    case taGhostOnline
 +    case taGhostStories
 +    case taCallRecording
++    case taStoryDownload
  }
  
  private enum SGOneFromManySetting: String {
-@@ -134,6 +143,10 @@ private enum SGDisclosureLink: String {
+@@ -134,6 +146,77 @@ private enum SGDisclosureLink: String {
      case contentSettings
      case languageSettings
      case transcriptionSettings
@@ -16922,10 +16925,86 @@ index c34d79e..6bff73e 100644
 +    case taStore
 +    case taSubscribe
 +    case taWebsite
++    case taPageGhost
++    case taPageStories
++    case taPageCalls
++    case taPageChats
++    case taPageAppearance
++    case taPageMedia
++    case taPageTranslation
++    case taPageOther
++}
++
++// MARK: TA PLUS: the settings are split into a page for each kind.
++private enum TASettingsPage: String, CaseIterable {
++    case root
++    case ghost
++    case stories
++    case calls
++    case chats
++    case appearance
++    case media
++    case translation
++    case other
++
++    var sections: [SGControllerSection] {
++        switch self {
++        case .root:
++            return [.search, .taStore, .taPages]
++        case .ghost:
++            return [.taGhost]
++        case .stories:
++            return [.taStories, .stories]
++        case .calls:
++            return [.taCalls, .calls]
++        case .chats:
++            return [.chatList, .profiles, .contextMenu]
++        case .appearance:
++            return [.trending, .tabs, .folders, .accountColors]
++        case .media:
++            return [.voiceMessages, .photo, .stickers, .videoNotes]
++        case .translation:
++            return [.translation]
++        case .other:
++            return [.content, .other]
++        }
++    }
++
++    func title(isArabic: Bool) -> String {
++        switch self {
++        case .root:
++            return "TA PLUS"
++        case .ghost:
++            return isArabic ? "وضع الشبح" : "Ghost Mode"
++        case .stories:
++            return isArabic ? "القصص" : "Stories"
++        case .calls:
++            return isArabic ? "المكالمات" : "Calls"
++        case .chats:
++            return isArabic ? "المحادثات والبروفايل" : "Chats and Profiles"
++        case .appearance:
++            return isArabic ? "الواجهة والمجلدات" : "Interface and Folders"
++        case .media:
++            return isArabic ? "الصور والصوت والملصقات" : "Photos, Voice and Stickers"
++        case .translation:
++            return isArabic ? "الترجمة" : "Translation"
++        case .other:
++            return isArabic ? "إعدادات ثانية" : "Other Settings"
++        }
++    }
  }
  
  private struct PeerNameColorScreenState: Equatable {
-@@ -159,6 +172,24 @@ private func SGControllerEntries(presentationData: PresentationData, callListSet
+@@ -147,7 +230,7 @@ private struct SGSettingsControllerState: Equatable {
+ 
+ private typealias SGControllerEntry = SGItemListUIEntry<SGControllerSection, SGBoolSetting, SGSliderSetting, SGOneFromManySetting, SGDisclosureLink, AnyHashable>
+ 
+-private func SGControllerEntries(presentationData: PresentationData, callListSettings: CallListSettings, experimentalUISettings: ExperimentalUISettings, appConfiguration: AppConfiguration, isPremium: Bool, hideNewsTab: Bool, nameColors: PeerNameColors, state: SGSettingsControllerState) -> [SGControllerEntry] {
++private func SGControllerEntries(presentationData: PresentationData, callListSettings: CallListSettings, experimentalUISettings: ExperimentalUISettings, appConfiguration: AppConfiguration, isPremium: Bool, hideNewsTab: Bool, nameColors: PeerNameColors, state: SGSettingsControllerState, page: TASettingsPage) -> [SGControllerEntry] {
+     
+     let lang = presentationData.strings.baseLanguageCode
+     let strings = presentationData.strings
+@@ -159,6 +242,36 @@ private func SGControllerEntries(presentationData: PresentationData, callListSet
      entries.append(.searchInput(id: id.count, section: .search, title: NSAttributedString(string: "🔍"), text: state.searchQuery ?? "", placeholder: strings.Common_Search))
      
      
@@ -16936,6 +17015,15 @@ index c34d79e..6bff73e 100644
 +    entries.append(.disclosure(id: id.count, section: .taStore, link: .taSubscribe, text: isArabic ? "اشتري البلس من \u{2066}@kkakk\u{2069}" : "Buy Plus from @kkakk"))
 +    entries.append(.disclosure(id: id.count, section: .taStore, link: .taWebsite, text: "taplus.app"))
 +    entries.append(.notice(id: id.count, section: .taStore, text: isArabic ? "النسخة حصريًا لمتجر TA PLUS" : "This version is exclusive to the TA PLUS store"))
++    entries.append(.header(id: id.count, section: .taPages, text: isArabic ? "الأقسام" : "SECTIONS", badge: nil))
++    entries.append(.disclosure(id: id.count, section: .taPages, link: .taPageGhost, text: TASettingsPage.ghost.title(isArabic: isArabic)))
++    entries.append(.disclosure(id: id.count, section: .taPages, link: .taPageStories, text: TASettingsPage.stories.title(isArabic: isArabic)))
++    entries.append(.disclosure(id: id.count, section: .taPages, link: .taPageCalls, text: TASettingsPage.calls.title(isArabic: isArabic)))
++    entries.append(.disclosure(id: id.count, section: .taPages, link: .taPageChats, text: TASettingsPage.chats.title(isArabic: isArabic)))
++    entries.append(.disclosure(id: id.count, section: .taPages, link: .taPageAppearance, text: TASettingsPage.appearance.title(isArabic: isArabic)))
++    entries.append(.disclosure(id: id.count, section: .taPages, link: .taPageMedia, text: TASettingsPage.media.title(isArabic: isArabic)))
++    entries.append(.disclosure(id: id.count, section: .taPages, link: .taPageTranslation, text: TASettingsPage.translation.title(isArabic: isArabic)))
++    entries.append(.disclosure(id: id.count, section: .taPages, link: .taPageOther, text: TASettingsPage.other.title(isArabic: isArabic)))
 +    entries.append(.header(id: id.count, section: .taGhost, text: isArabic ? "وضع الشبح" : "GHOST MODE", badge: nil))
 +    entries.append(.toggle(id: id.count, section: .taGhost, settingName: .taGhostMessages, value: SGSimpleSettings.shared.taGhostMessages, text: isArabic ? "الرسائل: إخفاء القراءة" : "Messages: Hide Read Receipts", enabled: true))
 +    entries.append(.toggle(id: id.count, section: .taGhost, settingName: .taGhostTyping, value: SGSimpleSettings.shared.taGhostTyping, text: isArabic ? "إخفاء جاري الكتابة" : "Hide Typing", enabled: true))
@@ -16946,11 +17034,34 @@ index c34d79e..6bff73e 100644
 +    entries.append(.toggle(id: id.count, section: .taCalls, settingName: .taCallRecording, value: SGSimpleSettings.shared.taCallRecording, text: isArabic ? "زر التسجيل بشاشة المكالمة" : "Record Button on the Call Screen", enabled: true))
 +    entries.append(.disclosure(id: id.count, section: .taCalls, link: .taCallRecordings, text: isArabic ? "التسجيلات المحفوظة" : "Saved Recordings"))
 +    entries.append(.notice(id: id.count, section: .taCalls, text: isArabic ? "للمكالمات الفردية. التسجيل يبدي بس لما تضغط الزر، وينحفظ على جهازك فقط. خبّر الطرف الثاني قبل التسجيل." : "For one-to-one calls. Recording starts only when you tap the button and stays on this device. Tell the other person first."))
++    entries.append(.header(id: id.count, section: .taStories, text: isArabic ? "تحميل القصص" : "SAVE STORIES", badge: nil))
++    entries.append(.toggle(id: id.count, section: .taStories, settingName: .taStoryDownload, value: SGSimpleSettings.shared.taStoryDownload, text: isArabic ? "حفظ القصص بالمعرض" : "Save Stories to Photos", enabled: true))
++    entries.append(.notice(id: id.count, section: .taStories, text: isArabic ? "افتح القصة، اضغط النقاط الثلاث، واختار الحفظ. القصص اللي صاحبها مانع حفظها ما يطلع وياها الزر." : "Open a story, tap the three dots and choose to save. The button is not shown when the owner does not allow saving."))
 +
      if SGSimpleSettings.shared.canUseNY {
          entries.append(.header(id: id.count, section: .trending, text: i18n("Settings.NY.Header", lang), badge: newStr))
          entries.append(.toggle(id: id.count, section: .trending, settingName: .nyStyleSnow, value: SGSimpleSettings.shared.nyStyle == SGSimpleSettings.NYStyle.snow.rawValue, text: i18n("Settings.NY.Style.snow", lang), enabled: true))
-@@ -351,6 +382,7 @@ public func sgSettingsController(context: AccountContext/*, focusOnItemTag: Int?
+@@ -341,16 +454,26 @@ private func SGControllerEntries(presentationData: PresentationData, callListSet
+     entries.append(.notice(id: id.count, section: .other, text: i18n("Settings.HidePhoneInSettingsUI.Notice", lang)))
+     entries.append(.toggle(id: id.count, section: .other, settingName: .hideAccountInNotifications, value: SGSimpleSettings.shared.hideAccountInNotifications, text: i18n("Settings.HideAccountInNotifications", lang), enabled: true))
+     
+-    return filterSGItemListUIEntrires(entries: entries, by: state.searchQuery)
++    // MARK: TA PLUS: the first page searches every page.
++    if page == .root, let searchQuery = state.searchQuery, !searchQuery.isEmpty {
++        return filterSGItemListUIEntrires(entries: entries, by: searchQuery)
++    }
++    let pageSections = Set(page.sections.map { $0.rawValue })
++    return entries.filter { pageSections.contains($0.section) }
+ }
+ 
+ public func sgSettingsController(context: AccountContext/*, focusOnItemTag: Int? = nil*/) -> ViewController {
++    return taSettingsController(context: context, page: .root)
++}
++
++private func taSettingsController(context: AccountContext, page: TASettingsPage) -> ViewController {
+     var presentControllerImpl: ((ViewController, ViewControllerPresentationArguments?) -> Void)?
+     var pushControllerImpl: ((ViewController) -> Void)?
+     var presentOneFromManyImpl: ((SGOneFromManySetting, [SGOneFromManyOption]) -> Void)?
  //    var getRootControllerImpl: (() -> UIViewController?)?
  //    var getNavigationControllerImpl: (() -> NavigationController?)?
      var askForRestart: (() -> Void)?
@@ -16958,7 +17069,7 @@ index c34d79e..6bff73e 100644
      
      let initialState = SGSettingsControllerState()
      let statePromise = ValuePromise(initialState, ignoreRepeated: true)
-@@ -519,6 +551,17 @@ public func sgSettingsController(context: AccountContext/*, focusOnItemTag: Int?
+@@ -519,6 +642,19 @@ public func sgSettingsController(context: AccountContext/*, focusOnItemTag: Int?
              SGSimpleSettings.shared.hideChannelBottomButton = !value
          case .secondsInMessages:
              SGSimpleSettings.shared.secondsInMessages = value
@@ -16973,10 +17084,12 @@ index c34d79e..6bff73e 100644
 +            SGSimpleSettings.shared.taGhostStories = value
 +        case .taCallRecording:
 +            SGSimpleSettings.shared.taCallRecording = value
++        case .taStoryDownload:
++            SGSimpleSettings.shared.taStoryDownload = value
          case .confirmCalls:
              SGSimpleSettings.shared.confirmCalls = value
          case .swipeForVideoPIP:
-@@ -696,6 +739,19 @@ public func sgSettingsController(context: AccountContext/*, focusOnItemTag: Int?
+@@ -696,6 +832,35 @@ public func sgSettingsController(context: AccountContext/*, focusOnItemTag: Int?
                          action: { _ in return false }
                      ), nil)
                  }
@@ -16989,6 +17102,22 @@ index c34d79e..6bff73e 100644
 +                openStoreChatImpl?()
 +            case .taWebsite:
 +                context.sharedContext.applicationBindings.openUrl(TAStore.websiteUrl)
++            case .taPageGhost:
++                pushControllerImpl?(taSettingsController(context: context, page: .ghost))
++            case .taPageStories:
++                pushControllerImpl?(taSettingsController(context: context, page: .stories))
++            case .taPageCalls:
++                pushControllerImpl?(taSettingsController(context: context, page: .calls))
++            case .taPageChats:
++                pushControllerImpl?(taSettingsController(context: context, page: .chats))
++            case .taPageAppearance:
++                pushControllerImpl?(taSettingsController(context: context, page: .appearance))
++            case .taPageMedia:
++                pushControllerImpl?(taSettingsController(context: context, page: .media))
++            case .taPageTranslation:
++                pushControllerImpl?(taSettingsController(context: context, page: .translation))
++            case .taPageOther:
++                pushControllerImpl?(taSettingsController(context: context, page: .other))
 +            case .taCallRecordings:
 +                let lang = context.sharedContext.currentPresentationData.with { $0 }.strings.baseLanguageCode
 +                let navigationController = UINavigationController(rootViewController: TACallRecordingsController(isArabic: lang.hasPrefix("ar")))
@@ -16996,16 +17125,19 @@ index c34d79e..6bff73e 100644
              case .contentSettings:
                  let _ = (getSGSettingsURL(context: context) |> deliverOnMainQueue).start(next: { [weak context] url in
                      guard let strongContext = context else {
-@@ -736,7 +792,7 @@ public func sgSettingsController(context: AccountContext/*, focusOnItemTag: Int?
+@@ -734,9 +899,9 @@ public func sgSettingsController(context: AccountContext/*, focusOnItemTag: Int?
+         let callListSettings: CallListSettings = sharedData.entries[ApplicationSpecificSharedDataKeys.callListSettings]?.get(CallListSettings.self) ?? CallListSettings.defaultSettings
+         let experimentalUISettings: ExperimentalUISettings = sharedData.entries[ApplicationSpecificSharedDataKeys.experimentalUISettings]?.get(ExperimentalUISettings.self) ?? ExperimentalUISettings.defaultSettings
          
-         let entries = SGControllerEntries(presentationData: presentationData, callListSettings: callListSettings, experimentalUISettings: experimentalUISettings, appConfiguration: appConfiguration, isPremium: isPremium, hideNewsTab: hideNewsTab, nameColors: PeerNameColors.with(availableReplyColors: availableReplyColors, availableProfileColors: availableProfileColors), state: state)
+-        let entries = SGControllerEntries(presentationData: presentationData, callListSettings: callListSettings, experimentalUISettings: experimentalUISettings, appConfiguration: appConfiguration, isPremium: isPremium, hideNewsTab: hideNewsTab, nameColors: PeerNameColors.with(availableReplyColors: availableReplyColors, availableProfileColors: availableProfileColors), state: state)
++        let entries = SGControllerEntries(presentationData: presentationData, callListSettings: callListSettings, experimentalUISettings: experimentalUISettings, appConfiguration: appConfiguration, isPremium: isPremium, hideNewsTab: hideNewsTab, nameColors: PeerNameColors.with(availableReplyColors: availableReplyColors, availableProfileColors: availableProfileColors), state: state, page: page)
          
 -        let controllerState = ItemListControllerState(presentationData: ItemListPresentationData(presentationData), title: .text("Swiftgram"), leftNavigationButton: nil, rightNavigationButton: nil, backNavigationButton: ItemListBackButton(title: presentationData.strings.Common_Back))
-+        let controllerState = ItemListControllerState(presentationData: ItemListPresentationData(presentationData), title: .text("TA PLUS"), leftNavigationButton: nil, rightNavigationButton: nil, backNavigationButton: ItemListBackButton(title: presentationData.strings.Common_Back))
++        let controllerState = ItemListControllerState(presentationData: ItemListPresentationData(presentationData), title: .text(page.title(isArabic: presentationData.strings.baseLanguageCode.hasPrefix("ar"))), leftNavigationButton: nil, rightNavigationButton: nil, backNavigationButton: ItemListBackButton(title: presentationData.strings.Common_Back))
          
          // TODO(swiftgram): focusOnItemTag support
          /* var index = 0
-@@ -774,6 +830,13 @@ public func sgSettingsController(context: AccountContext/*, focusOnItemTag: Int?
+@@ -774,6 +939,13 @@ public func sgSettingsController(context: AccountContext/*, focusOnItemTag: Int?
  //    getNavigationControllerImpl = { [weak controller] in
  //        return controller?.navigationController as? NavigationController
  //    }
@@ -17125,10 +17257,10 @@ index 0000000..1bb547a
 +}
 diff --git a/Swiftgram/SGSettingsUI/Sources/TAStoreController.swift b/Swiftgram/SGSettingsUI/Sources/TAStoreController.swift
 new file mode 100644
-index 0000000..800a1fd
+index 0000000..efe314f
 --- /dev/null
 +++ b/Swiftgram/SGSettingsUI/Sources/TAStoreController.swift
-@@ -0,0 +1,201 @@
+@@ -0,0 +1,203 @@
 +// MARK: TA PLUS
 +import Foundation
 +import UIKit
@@ -17279,11 +17411,13 @@ index 0000000..800a1fd
 +            "• وضع الشبح للرسائل والقصص",
 +            "• إخفاء الكتابة والظهور متصل",
 +            "• تسجيل المكالمات",
++            "• حفظ القصص بالمعرض",
 +            "• ترجمة الرسائل وتخصيص الواجهة"
 +        ] : [
 +            "• Ghost mode for messages and stories",
 +            "• Hidden typing and online status",
 +            "• Call recording",
++            "• Saving stories to Photos",
 +            "• Message translation and interface options"
 +        ]))
 +        stack.addArrangedSubview(self.label(self.text("تطبيق غير رسمي يستخدم Telegram API، وما تابع لتليگرام. مبني على Telegram iOS وSwiftgram، وكوده منشور.", "An unofficial app that uses the Telegram API and is not affiliated with Telegram. Built on Telegram iOS and Swiftgram; its code is published."), size: 13.0, weight: .regular, color: UIColor(white: 1.0, alpha: 0.5), alignment: .center))
@@ -17331,10 +17465,10 @@ index 0000000..800a1fd
 +    }
 +}
 diff --git a/Swiftgram/SGSimpleSettings/Sources/SimpleSettings.swift b/Swiftgram/SGSimpleSettings/Sources/SimpleSettings.swift
-index 3496084..1c9eb56 100644
+index 3496084..6f53e2a 100644
 --- a/Swiftgram/SGSimpleSettings/Sources/SimpleSettings.swift
 +++ b/Swiftgram/SGSimpleSettings/Sources/SimpleSettings.swift
-@@ -185,6 +185,12 @@ public class SGSimpleSettings {
+@@ -185,6 +185,13 @@ public class SGSimpleSettings {
          case videoControlsInFooter
          case combinedMediaViewer
          case hideAccountInNotifications
@@ -17344,18 +17478,20 @@ index 3496084..1c9eb56 100644
 +        case taGhostOnline
 +        case taGhostStories
 +        case taCallRecording
++        case taStoryDownload
      }
      
      public enum DownloadSpeedBoostValues: String, CaseIterable {
-@@ -346,6 +352,7 @@ public class SGSimpleSettings {
+@@ -346,6 +353,8 @@ public class SGSimpleSettings {
          Keys.status.rawValue: 1,
          Keys.showRepostToStoryV2.rawValue: true,
          Keys.hideAccountInNotifications.rawValue: false,
 +        Keys.taCallRecording.rawValue: true, // MARK: TA PLUS
++        Keys.taStoryDownload.rawValue: true,
      ]
      
      @UserDefault(key: Keys.hidePhoneInSettings.rawValue)
-@@ -570,6 +577,23 @@ public class SGSimpleSettings {
+@@ -570,6 +579,26 @@ public class SGSimpleSettings {
  
      @UserDefault(key: Keys.confirmCalls.rawValue)
      public var confirmCalls: Bool
@@ -17376,6 +17512,9 @@ index 3496084..1c9eb56 100644
 +
 +    @UserDefault(key: Keys.taCallRecording.rawValue, userDefaults: UserDefaults(suiteName: APP_GROUP_IDENTIFIER) ?? .standard)
 +    public var taCallRecording: Bool
++
++    @UserDefault(key: Keys.taStoryDownload.rawValue, userDefaults: UserDefaults(suiteName: APP_GROUP_IDENTIFIER) ?? .standard)
++    public var taStoryDownload: Bool
      
      @UserDefault(key: Keys.videoPIPSwipeDirection.rawValue)
      public var videoPIPSwipeDirection: String
@@ -57508,6 +57647,32 @@ index 1974dca..5b3296c 100644
          return account.postbox.transaction { transaction -> Api.InputPeer? in
              return transaction.getPeer(peerId).flatMap(apiInputPeer)
          }
+diff --git a/submodules/TelegramUI/Components/Stories/StoryContainerScreen/Sources/StoryItemSetContainerComponent.swift b/submodules/TelegramUI/Components/Stories/StoryContainerScreen/Sources/StoryItemSetContainerComponent.swift
+index 29a56af..f77f88c 100644
+--- a/submodules/TelegramUI/Components/Stories/StoryContainerScreen/Sources/StoryItemSetContainerComponent.swift
++++ b/submodules/TelegramUI/Components/Stories/StoryContainerScreen/Sources/StoryItemSetContainerComponent.swift
+@@ -7565,9 +7565,11 @@ public final class StoryItemSetContainerComponent: Component {
+                             self.beginPictureInPicture()
+                         })))
+                     } else if !component.slice.item.storyItem.isForwardingDisabled {
++                        // MARK: TA PLUS: only stories whose owner allows saving get here.
++                        let canSaveStory = accountUser.isPremium || SGSimpleSettings.shared.taStoryDownload
+                         let saveText: String = component.strings.Story_Context_SaveToGallery
+                         items.append(.action(ContextMenuActionItem(text: saveText, icon: { theme in
+-                            return generateTintedImage(image: UIImage(bundleImageName: accountUser.isPremium ? "Chat/Context Menu/Download" : "Chat/Context Menu/DownloadLocked"), color: theme.contextMenu.primaryColor)
++                            return generateTintedImage(image: UIImage(bundleImageName: canSaveStory ? "Chat/Context Menu/Download" : "Chat/Context Menu/DownloadLocked"), color: theme.contextMenu.primaryColor)
+                         }, action: { [weak self] _, a in
+                             a(.default)
+                             
+@@ -7575,7 +7577,7 @@ public final class StoryItemSetContainerComponent: Component {
+                                 return
+                             }
+                             
+-                            if accountUser.isPremium {
++                            if canSaveStory {
+                                 self.requestSave()
+                             } else {
+                                 self.presentSaveUpgradeScreen()
 diff --git a/submodules/TelegramUI/Sources/AppDelegate.swift b/submodules/TelegramUI/Sources/AppDelegate.swift
 index d7067d2..c2f6918 100644
 --- a/submodules/TelegramUI/Sources/AppDelegate.swift
