@@ -11,7 +11,7 @@ changes in `patches/`. Those projects' licences and credits apply to the result.
 - Ghost mode, with separate switches: read receipts, typing, online status, stories.
 - Call recording for one-to-one calls, started by hand from the call screen, with a list of the recordings.
 - The app opens when a sideloading tool removes its app group.
-- Name and icon.
+- The name, logo, colours and store page of TA PLUS (taplus.app).
 
 ## Build
 
