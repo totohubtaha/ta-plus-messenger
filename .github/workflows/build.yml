@@ -99,6 +99,7 @@ jobs:
             --configurationPath "$RUNNER_TEMP/configuration.json" \
             --codesigningInformationPath "$RUNNER_TEMP/codesigning" \
             --configuration=release_arm64 \
+            --continueOnError \
             --buildNumber="$((100000 + GITHUB_RUN_NUMBER))"
 
       - name: Save the build cache

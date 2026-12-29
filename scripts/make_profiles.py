@@ -4,6 +4,7 @@
 They only let the build finish: the IPA has to be signed again (Sideloadly, AltStore, ...) before it is installed.
 Usage: make_profiles.py <build-system/fake-codesigning> <output directory> <bundle id> <team id>
 """
+import datetime
 import glob
 import os
 import plistlib
@@ -46,6 +47,11 @@ def main():
             plist = plist.replace(OLD_BUNDLE_ID.encode(), bundle_id.encode()).replace(OLD_TEAM_ID.encode(), team_id.encode())
             profile = plistlib.loads(plist)
             profile.pop('DER-Encoded-Profile', None)
+            # Upstream's placeholders have run out, and the build refuses those.
+            now = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None, microsecond=0)
+            profile['CreationDate'] = now - datetime.timedelta(days=1)
+            profile['ExpirationDate'] = now + datetime.timedelta(days=364)
+            profile['TimeToLive'] = 365
             signed = openssl(['smime', '-sign', '-binary', '-nodetach', '-outform', 'der', '-signer', pem_path, '-inkey', pem_path], data=plistlib.dumps(profile))
             with open(destination + '/profiles/' + os.path.basename(path), 'wb') as file:
                 file.write(signed)
