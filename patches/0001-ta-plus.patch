@@ -1,5 +1,5 @@
 diff --git a/Swiftgram/SGItemListUI/Sources/SGItemListUI.swift b/Swiftgram/SGItemListUI/Sources/SGItemListUI.swift
-index d04e6344..53de9ec1 100644
+index d04e634..53de9ec 100644
 --- a/Swiftgram/SGItemListUI/Sources/SGItemListUI.swift
 +++ b/Swiftgram/SGItemListUI/Sources/SGItemListUI.swift
 @@ -55,6 +55,9 @@ public final class SGItemListArguments<BoolSetting: Hashable, SliderSetting: Has
@@ -49,7 +49,7 @@ index d04e6344..53de9ec1 100644
              }
          case let .percentageSlider(_, _, setting, value):
 diff --git a/Swiftgram/SGPeerInfoRows/Sources/SGPeerInfoRows.swift b/Swiftgram/SGPeerInfoRows/Sources/SGPeerInfoRows.swift
-index fabaaf41..3207bb3c 100644
+index fabaaf4..3207bb3 100644
 --- a/Swiftgram/SGPeerInfoRows/Sources/SGPeerInfoRows.swift
 +++ b/Swiftgram/SGPeerInfoRows/Sources/SGPeerInfoRows.swift
 @@ -183,7 +183,7 @@ func sgPeerInfoSettingsItems(context: AccountContext, paymentsEnabled: Bool, pre
@@ -62,7 +62,7 @@ index fabaaf41..3207bb3c 100644
      }))
      return items
 diff --git a/Swiftgram/SGSettingsUI/Images.xcassets/SwiftgramContextMenu.imageset/Contents.json b/Swiftgram/SGSettingsUI/Images.xcassets/SwiftgramContextMenu.imageset/Contents.json
-index 6fb419fc..05239c67 100644
+index 6fb419f..05239c6 100644
 --- a/Swiftgram/SGSettingsUI/Images.xcassets/SwiftgramContextMenu.imageset/Contents.json
 +++ b/Swiftgram/SGSettingsUI/Images.xcassets/SwiftgramContextMenu.imageset/Contents.json
 @@ -1,12 +1,15 @@
@@ -88,15 +88,103 @@ index 6fb419fc..05239c67 100644
    }
  }
 \ No newline at end of file
+diff --git a/Swiftgram/SGSettingsUI/Images.xcassets/SwiftgramContextMenu.imageset/swiftgram_context_menu.pdf b/Swiftgram/SGSettingsUI/Images.xcassets/SwiftgramContextMenu.imageset/swiftgram_context_menu.pdf
+deleted file mode 100644
+index 30789ec..0000000
+--- a/Swiftgram/SGSettingsUI/Images.xcassets/SwiftgramContextMenu.imageset/swiftgram_context_menu.pdf
++++ /dev/null
+@@ -1,81 +0,0 @@
+-%PDF-1.7
+-
+-1 0 obj
+-  << >>
+-endobj
+-
+-2 0 obj
+-  << /Length 3 0 R >>
+-stream
+-/DeviceRGB CS
+-/DeviceRGB cs
+-q
+-1.000000 0.000000 -0.000000 1.000000 4.000000 2.964844 cm
+-0.000000 0.000000 0.000000 scn
+-15.076375 10.766671 m
+-15.473662 11.399487 14.937258 12.204764 14.200223 12.081993 c
+-9.059459 11.225675 l
+-8.855769 11.191745 8.670359 11.348825 8.670359 11.555322 c
+-8.670359 18.524288 l
+-8.670359 19.289572 7.652856 19.554642 7.279467 18.886631 c
+-1.036950 7.718488 l
+-0.658048 7.040615 1.293577 6.244993 2.038416 6.464749 c
+-9.378864 8.630468 l
+-9.637225 8.706696 9.814250 8.373775 9.606588 8.202201 c
+-6.918006 5.980853 l
+-6.462659 5.604639 6.199009 5.044809 6.199009 4.454151 c
+-6.199009 -0.793964 l
+-6.199009 -1.539309 7.174314 -1.820084 7.570620 -1.188831 c
+-15.076375 10.766671 l
+-h
+-f*
+-n
+-Q
+-
+-endstream
+-endobj
+-
+-3 0 obj
+-  702
+-endobj
+-
+-4 0 obj
+-  << /Annots []
+-     /Type /Page
+-     /MediaBox [ 0.000000 0.000000 24.000000 24.000000 ]
+-     /Resources 1 0 R
+-     /Contents 2 0 R
+-     /Parent 5 0 R
+-  >>
+-endobj
+-
+-5 0 obj
+-  << /Kids [ 4 0 R ]
+-     /Count 1
+-     /Type /Pages
+-  >>
+-endobj
+-
+-6 0 obj
+-  << /Pages 5 0 R
+-     /Type /Catalog
+-  >>
+-endobj
+-
+-xref
+-0 7
+-0000000000 65535 f
+-0000000010 00000 n
+-0000000034 00000 n
+-0000000792 00000 n
+-0000000814 00000 n
+-0000000987 00000 n
+-0000001061 00000 n
+-trailer
+-<< /ID [ (some) (id) ]
+-   /Root 6 0 R
+-   /Size 7
+->>
+-startxref
+-1120
+-%%EOF
+\ No newline at end of file
 diff --git a/Swiftgram/SGSettingsUI/Images.xcassets/SwiftgramContextMenu.imageset/taplus_menu.svg b/Swiftgram/SGSettingsUI/Images.xcassets/SwiftgramContextMenu.imageset/taplus_menu.svg
 new file mode 100644
-index 00000000..5d644c0a
+index 0000000..5d644c0
 --- /dev/null
 +++ b/Swiftgram/SGSettingsUI/Images.xcassets/SwiftgramContextMenu.imageset/taplus_menu.svg
 @@ -0,0 +1 @@
 +<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M3 7H10V9H7.5V17H5.5V9H3V7Z M12.2 7H14.4L17.6 17H15.4L14.8 15H11.8L11.2 17H9.1L12.2 7Z M13.3 10L12.4 13.2H14.2L13.3 10Z M18 5H19.5V6.7H21.2V8.2H19.5V9.9H18V8.2H16.3V6.7H18V5Z" fill="black"/></svg>
 diff --git a/Swiftgram/SGSettingsUI/Images.xcassets/SwiftgramSettings.imageset/Contents.json b/Swiftgram/SGSettingsUI/Images.xcassets/SwiftgramSettings.imageset/Contents.json
-index 1bf20b6b..f3edaf70 100644
+index 1bf20b6..f3edaf7 100644
 --- a/Swiftgram/SGSettingsUI/Images.xcassets/SwiftgramSettings.imageset/Contents.json
 +++ b/Swiftgram/SGSettingsUI/Images.xcassets/SwiftgramSettings.imageset/Contents.json
 @@ -1,13 +1,12 @@
@@ -123,6 +211,255 @@ index 1bf20b6b..f3edaf70 100644
 -  
 \ No newline at end of file
 +}
+\ No newline at end of file
+diff --git a/Swiftgram/SGSettingsUI/Images.xcassets/SwiftgramSettings.imageset/Swiftgram.pdf b/Swiftgram/SGSettingsUI/Images.xcassets/SwiftgramSettings.imageset/Swiftgram.pdf
+deleted file mode 100644
+index 6abd681..0000000
+--- a/Swiftgram/SGSettingsUI/Images.xcassets/SwiftgramSettings.imageset/Swiftgram.pdf
++++ /dev/null
+@@ -1,242 +0,0 @@
+-%PDF-1.7
+-
+-1 0 obj
+-  << /Length 2 0 R
+-     /Range [ 0.000000 1.000000 0.000000 1.000000 0.000000 1.000000 ]
+-     /Domain [ 0.000000 1.000000 ]
+-     /FunctionType 4
+-  >>
+-stream
+-{  1.000000 exch 0.764706 exch 0.415686 exch dup 0.000000 gt { exch pop exch pop exch pop dup 0.000000 sub -0.098039 mul 1.000000 add exch dup 0.000000 sub -0.764706 mul 0.764706 add exch dup 0.000000 sub -0.415686 mul 0.415686 add exch } if dup 1.000000 gt { exch pop exch pop exch pop 0.901961 exch 0.000000 exch 0.000000 exch } if pop }
+-endstream
+-endobj
+-
+-2 0 obj
+-  339
+-endobj
+-
+-3 0 obj
+-  << /Type /XObject
+-     /Length 4 0 R
+-     /Group << /Type /Group
+-               /S /Transparency
+-            >>
+-     /Subtype /Form
+-     /Resources << /Pattern << /P1 << /Matrix [ -625.250061 -1215.250000 1215.250000 -625.250061 -946.303711 1659.980225 ]
+-                                      /Shading << /Coords [ 0.000000 0.000000 1.000000 0.000000 ]
+-                                                  /ColorSpace /DeviceRGB
+-                                                  /Function 1 0 R
+-                                                  /Domain [ 0.000000 1.000000 ]
+-                                                  /ShadingType 2
+-                                                  /Extend [ true true ]
+-                                               >>
+-                                      /PatternType 2
+-                                      /Type /Pattern
+-                                   >> >> >>
+-     /BBox [ 0.000000 0.000000 512.000000 512.000000 ]
+-  >>
+-stream
+-/DeviceRGB CS
+-/DeviceRGB cs
+-q
+-1.000000 0.000000 -0.000000 1.000000 0.000000 0.000000 cm
+-/Pattern cs
+-/P1 scn
+-0.000000 320.853333 m
+-0.000000 387.754669 0.000000 421.205322 12.970667 446.805328 c
+-24.405334 469.333344 42.666668 487.594666 65.194672 499.029327 c
+-90.794670 512.000000 124.245338 512.000000 191.146667 512.000000 c
+-320.853333 512.000000 l
+-387.754669 512.000000 421.205353 512.000000 446.805359 499.029327 c
+-469.333374 487.594666 487.594696 469.333344 499.029358 446.805328 c
+-512.000000 421.205322 512.000000 387.754669 512.000000 320.853333 c
+-512.000000 191.146667 l
+-512.000000 124.245331 512.000000 90.794647 499.029358 65.194641 c
+-487.594696 42.666626 469.333374 24.405304 446.805359 12.970642 c
+-421.205353 0.000000 387.754669 0.000000 320.853333 0.000000 c
+-191.146667 0.000000 l
+-124.245338 0.000000 90.794670 0.000000 65.194672 12.970642 c
+-42.666668 24.405304 24.405334 42.666626 12.970667 65.194641 c
+-0.000000 90.794647 0.000000 124.245331 0.000000 191.146667 c
+-0.000000 320.853333 l
+-h
+-f
+-n
+-Q
+-q
+-1.000000 0.000000 -0.000000 1.000000 119.500000 103.400391 cm
+-1.000000 1.000000 1.000000 scn
+-256.015533 182.826599 m
+-262.761963 193.572601 253.653152 207.247192 241.137390 205.162399 c
+-153.840836 190.621048 l
+-150.381927 190.044891 147.233429 192.712296 147.233429 196.218872 c
+-147.233429 314.560455 l
+-147.233429 327.555908 129.954987 332.057098 123.614365 320.713440 c
+-17.608702 131.064743 l
+-11.174477 119.553635 21.966566 106.042999 34.614845 109.774734 c
+-159.264740 146.551285 l
+-163.652023 147.845703 166.658112 142.192291 163.131760 139.278763 c
+-117.476318 101.557587 l
+-109.743965 95.169006 105.266861 85.662384 105.266861 75.632263 c
+-105.266861 -13.487152 l
+-105.266861 -26.143982 121.828712 -30.911926 128.558456 -20.192505 c
+-256.015533 182.826599 l
+-h
+-f*
+-n
+-Q
+-
+-endstream
+-endobj
+-
+-4 0 obj
+-  1771
+-endobj
+-
+-5 0 obj
+-  << /Length 6 0 R
+-     /Range [ 0.000000 1.000000 0.000000 1.000000 0.000000 1.000000 ]
+-     /Domain [ 0.000000 1.000000 ]
+-     /FunctionType 4
+-  >>
+-stream
+-{  1.000000 exch 0.764706 exch 0.415686 exch dup 0.000000 gt { exch pop exch pop exch pop dup 0.000000 sub -0.098039 mul 1.000000 add exch dup 0.000000 sub -0.764706 mul 0.764706 add exch dup 0.000000 sub -0.415686 mul 0.415686 add exch } if dup 1.000000 gt { exch pop exch pop exch pop 0.901961 exch 0.000000 exch 0.000000 exch } if pop }
+-endstream
+-endobj
+-
+-6 0 obj
+-  339
+-endobj
+-
+-7 0 obj
+-  << /Type /XObject
+-     /Length 8 0 R
+-     /Group << /Type /Group
+-               /S /Transparency
+-            >>
+-     /Subtype /Form
+-     /Resources << /Pattern << /P1 << /Matrix [ -625.250061 -1215.250000 1215.250000 -625.250061 -946.303711 1659.980225 ]
+-                                      /Shading << /Coords [ 0.000000 0.000000 1.000000 0.000000 ]
+-                                                  /ColorSpace /DeviceRGB
+-                                                  /Function 5 0 R
+-                                                  /Domain [ 0.000000 1.000000 ]
+-                                                  /ShadingType 2
+-                                                  /Extend [ true true ]
+-                                               >>
+-                                      /PatternType 2
+-                                      /Type /Pattern
+-                                   >> >> >>
+-     /BBox [ 0.000000 0.000000 512.000000 512.000000 ]
+-  >>
+-stream
+-/DeviceRGB CS
+-/DeviceRGB cs
+-q
+-1.000000 0.000000 -0.000000 1.000000 0.000000 0.000000 cm
+-/Pattern cs
+-/P1 scn
+-0.000000 320.853333 m
+-0.000000 387.754669 0.000000 421.205322 12.970667 446.805328 c
+-24.405334 469.333344 42.666668 487.594666 65.194672 499.029327 c
+-90.794670 512.000000 124.245338 512.000000 191.146667 512.000000 c
+-320.853333 512.000000 l
+-387.754669 512.000000 421.205353 512.000000 446.805359 499.029327 c
+-469.333374 487.594666 487.594696 469.333344 499.029358 446.805328 c
+-512.000000 421.205322 512.000000 387.754669 512.000000 320.853333 c
+-512.000000 191.146667 l
+-512.000000 124.245331 512.000000 90.794647 499.029358 65.194641 c
+-487.594696 42.666626 469.333374 24.405304 446.805359 12.970642 c
+-421.205353 0.000000 387.754669 0.000000 320.853333 0.000000 c
+-191.146667 0.000000 l
+-124.245338 0.000000 90.794670 0.000000 65.194672 12.970642 c
+-42.666668 24.405304 24.405334 42.666626 12.970667 65.194641 c
+-0.000000 90.794647 0.000000 124.245331 0.000000 191.146667 c
+-0.000000 320.853333 l
+-h
+-f
+-n
+-Q
+-
+-endstream
+-endobj
+-
+-8 0 obj
+-  1006
+-endobj
+-
+-9 0 obj
+-  << /XObject << /X1 3 0 R >>
+-     /ExtGState << /E1 << /SMask << /Type /Mask
+-                                    /G 7 0 R
+-                                    /S /Alpha
+-                                 >>
+-                          /Type /ExtGState
+-                       >> >>
+-  >>
+-endobj
+-
+-10 0 obj
+-  << /Length 11 0 R >>
+-stream
+-/DeviceRGB CS
+-/DeviceRGB cs
+-q
+-/E1 gs
+-/X1 Do
+-Q
+-
+-endstream
+-endobj
+-
+-11 0 obj
+-  46
+-endobj
+-
+-12 0 obj
+-  << /Annots []
+-     /Type /Page
+-     /MediaBox [ 0.000000 0.000000 512.000000 512.000000 ]
+-     /Resources 9 0 R
+-     /Contents 10 0 R
+-     /Parent 13 0 R
+-  >>
+-endobj
+-
+-13 0 obj
+-  << /Kids [ 12 0 R ]
+-     /Count 1
+-     /Type /Pages
+-  >>
+-endobj
+-
+-14 0 obj
+-  << /Pages 13 0 R
+-     /Type /Catalog
+-  >>
+-endobj
+-
+-xref
+-0 15
+-0000000000 65535 f
+-0000000010 00000 n
+-0000000533 00000 n
+-0000000555 00000 n
+-0000003331 00000 n
+-0000003354 00000 n
+-0000003877 00000 n
+-0000003899 00000 n
+-0000005910 00000 n
+-0000005933 00000 n
+-0000006231 00000 n
+-0000006335 00000 n
+-0000006357 00000 n
+-0000006535 00000 n
+-0000006611 00000 n
+-trailer
+-<< /ID [ (some) (id) ]
+-   /Root 14 0 R
+-   /Size 15
+->>
+-startxref
+-6672
+-%%EOF
 \ No newline at end of file
 diff --git a/Swiftgram/SGSettingsUI/Images.xcassets/SwiftgramSettings.imageset/TAPlus.png b/Swiftgram/SGSettingsUI/Images.xcassets/SwiftgramSettings.imageset/TAPlus.png
 new file mode 100644
@@ -9403,7 +9740,7 @@ HcmV?d00001
 
 diff --git a/Swiftgram/SGSettingsUI/Images.xcassets/TAPlusLogo.imageset/Contents.json b/Swiftgram/SGSettingsUI/Images.xcassets/TAPlusLogo.imageset/Contents.json
 new file mode 100644
-index 00000000..db7670e1
+index 0000000..db7670e
 --- /dev/null
 +++ b/Swiftgram/SGSettingsUI/Images.xcassets/TAPlusLogo.imageset/Contents.json
 @@ -0,0 +1,12 @@
@@ -16938,7 +17275,7 @@ literal 0
 HcmV?d00001
 
 diff --git a/Swiftgram/SGSettingsUI/Sources/SGSettingsController.swift b/Swiftgram/SGSettingsUI/Sources/SGSettingsController.swift
-index c34d79e3..a9e941d9 100644
+index c34d79e..a9e941d 100644
 --- a/Swiftgram/SGSettingsUI/Sources/SGSettingsController.swift
 +++ b/Swiftgram/SGSettingsUI/Sources/SGSettingsController.swift
 @@ -29,6 +29,11 @@ import UndoUI
@@ -17273,7 +17610,7 @@ index c34d79e3..a9e941d9 100644
              return
 diff --git a/Swiftgram/SGSettingsUI/Sources/TACallRecordingsController.swift b/Swiftgram/SGSettingsUI/Sources/TACallRecordingsController.swift
 new file mode 100644
-index 00000000..477cc3d5
+index 0000000..477cc3d
 --- /dev/null
 +++ b/Swiftgram/SGSettingsUI/Sources/TACallRecordingsController.swift
 @@ -0,0 +1,101 @@
@@ -17380,7 +17717,7 @@ index 00000000..477cc3d5
 +}
 diff --git a/Swiftgram/SGSettingsUI/Sources/TASettingsIcon.swift b/Swiftgram/SGSettingsUI/Sources/TASettingsIcon.swift
 new file mode 100644
-index 00000000..a68463a9
+index 0000000..a68463a
 --- /dev/null
 +++ b/Swiftgram/SGSettingsUI/Sources/TASettingsIcon.swift
 @@ -0,0 +1,32 @@
@@ -17418,7 +17755,7 @@ index 00000000..a68463a9
 +}
 diff --git a/Swiftgram/SGSettingsUI/Sources/TAStoreController.swift b/Swiftgram/SGSettingsUI/Sources/TAStoreController.swift
 new file mode 100644
-index 00000000..252e753a
+index 0000000..252e753
 --- /dev/null
 +++ b/Swiftgram/SGSettingsUI/Sources/TAStoreController.swift
 @@ -0,0 +1,297 @@
@@ -17720,7 +18057,7 @@ index 00000000..252e753a
 +    }
 +}
 diff --git a/Swiftgram/SGSimpleSettings/Sources/SimpleSettings.swift b/Swiftgram/SGSimpleSettings/Sources/SimpleSettings.swift
-index 34960843..6f53e2a8 100644
+index 3496084..6f53e2a 100644
 --- a/Swiftgram/SGSimpleSettings/Sources/SimpleSettings.swift
 +++ b/Swiftgram/SGSimpleSettings/Sources/SimpleSettings.swift
 @@ -185,6 +185,13 @@ public class SGSimpleSettings {
@@ -17775,7 +18112,7 @@ index 34960843..6f53e2a8 100644
      public var videoPIPSwipeDirection: String
 diff --git a/Swiftgram/SGSimpleSettings/Sources/TACallRecordings.swift b/Swiftgram/SGSimpleSettings/Sources/TACallRecordings.swift
 new file mode 100644
-index 00000000..8a0a8df9
+index 0000000..8a0a8df
 --- /dev/null
 +++ b/Swiftgram/SGSimpleSettings/Sources/TACallRecordings.swift
 @@ -0,0 +1,44 @@
@@ -17824,7 +18161,7 @@ index 00000000..8a0a8df9
 +    }
 +}
 diff --git a/Swiftgram/SGStrings/Sources/LocalizationManager.swift b/Swiftgram/SGStrings/Sources/LocalizationManager.swift
-index 331586aa..cb19acac 100644
+index 331586a..cb19aca 100644
 --- a/Swiftgram/SGStrings/Sources/LocalizationManager.swift
 +++ b/Swiftgram/SGStrings/Sources/LocalizationManager.swift
 @@ -65,28 +65,8 @@ public class SGLocalizationManager {
@@ -17871,7 +18208,7 @@ index 331586aa..cb19acac 100644
  
  public let i18n = SGLocalizationManager.shared.localizedString
 diff --git a/Swiftgram/SGStrings/Strings/ar.lproj/SGLocalizable.strings b/Swiftgram/SGStrings/Strings/ar.lproj/SGLocalizable.strings
-index 3297ca17..1fb45647 100644
+index 3297ca1..1fb4564 100644
 --- a/Swiftgram/SGStrings/Strings/ar.lproj/SGLocalizable.strings
 +++ b/Swiftgram/SGStrings/Strings/ar.lproj/SGLocalizable.strings
 @@ -15,7 +15,7 @@
@@ -17991,7 +18328,7 @@ index 3297ca17..1fb45647 100644
 +"Settings.NY.Notice" = "متاح لفترة محدودة!";
 +"Settings.HideAccountInNotifications" = "إخفاء الحساب في الإشعارات";
 diff --git a/Swiftgram/SGStrings/Strings/en.lproj/SGLocalizable.strings b/Swiftgram/SGStrings/Strings/en.lproj/SGLocalizable.strings
-index 126fea71..7c43e08e 100644
+index 126fea7..7c43e08 100644
 --- a/Swiftgram/SGStrings/Strings/en.lproj/SGLocalizable.strings
 +++ b/Swiftgram/SGStrings/Strings/en.lproj/SGLocalizable.strings
 @@ -3,8 +3,8 @@
@@ -18066,7 +18403,7 @@ index 126fea71..7c43e08e 100644
  
  "AuthorizationError.Notice" = "Telegram logged out current session.";
 diff --git a/Swiftgram/SGTelegramUIExtensions/Sources/SGTelegramUIExtensions.swift b/Swiftgram/SGTelegramUIExtensions/Sources/SGTelegramUIExtensions.swift
-index de013e36..7aefa2df 100644
+index de013e3..7aefa2d 100644
 --- a/Swiftgram/SGTelegramUIExtensions/Sources/SGTelegramUIExtensions.swift
 +++ b/Swiftgram/SGTelegramUIExtensions/Sources/SGTelegramUIExtensions.swift
 @@ -209,7 +209,7 @@ func sgInsertContextMenu(actions: inout [ContextMenuItem], sgActions: inout [Con
@@ -18079,7 +18416,7 @@ index de013e36..7aefa2df 100644
      }, action: { c, _ in
          popSGItems = { [weak c] in
 diff --git a/Telegram/BUILD b/Telegram/BUILD
-index 0d31add1..55165ba4 100644
+index 0d31add..55165ba 100644
 --- a/Telegram/BUILD
 +++ b/Telegram/BUILD
 @@ -325,23 +325,7 @@ filegroup(
@@ -25250,6 +25587,15 @@ zaxusrATz~n(jlPz;c}Yr#Be0*Fh)2leOj6}$i0swvN$TWfvDn@7nPXbH}XN?9$ZsJ
 z=f7ip!`R_8=ThsEzqTG5du_Vs=8oP@p2d|-RM4mcVwT!EfF>}L2ss9I>oK&vXLKVL
 eOGlb2+W!xg!Gu^$>KVEK0000<MNUMnLSTaE{5Q}5
 
+diff --git a/Telegram/Telegram-iOS/Swiftgram.icon/Assets/Default@3x 2.svg b/Telegram/Telegram-iOS/Swiftgram.icon/Assets/Default@3x 2.svg
+deleted file mode 100644
+index 0214d76..0000000
+--- a/Telegram/Telegram-iOS/Swiftgram.icon/Assets/Default@3x 2.svg	
++++ /dev/null
+@@ -1,3 +0,0 @@
+-<svg width="1080" height="1080" viewBox="0 0 1080 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+-<path fill-rule="evenodd" clip-rule="evenodd" d="M793.701 475.85C808.063 452.973 788.672 423.863 762.028 428.301L576.191 459.257C568.828 460.483 562.125 454.805 562.125 447.34V195.414C562.125 167.749 525.343 158.167 511.845 182.315L286.18 586.041C272.483 610.545 295.457 639.307 322.383 631.363L587.738 553.073C597.077 550.317 603.477 562.352 595.97 568.554L498.778 648.856C482.318 662.456 472.787 682.693 472.787 704.045V893.763C472.787 920.707 508.044 930.857 522.37 908.038L793.701 475.85Z" fill="white"/>
+-</svg>
 diff --git a/Telegram/Telegram-iOS/Swiftgram.icon/Assets/TAPlus.png b/Telegram/Telegram-iOS/Swiftgram.icon/Assets/TAPlus.png
 new file mode 100644
 index 0000000000000000000000000000000000000000..114bf86640f13dd529d6b15400e75fd490281848
@@ -52019,7 +52365,7 @@ literal 0
 HcmV?d00001
 
 diff --git a/Telegram/Telegram-iOS/Swiftgram.icon/icon.json b/Telegram/Telegram-iOS/Swiftgram.icon/icon.json
-index 11184136..25771360 100644
+index 1118413..2577136 100644
 --- a/Telegram/Telegram-iOS/Swiftgram.icon/icon.json
 +++ b/Telegram/Telegram-iOS/Swiftgram.icon/icon.json
 @@ -1,70 +1,30 @@
@@ -52111,7 +52457,7 @@ index 11184136..25771360 100644
  }
 \ No newline at end of file
 diff --git a/Telegram/Telegram-iOS/en.lproj/InfoPlist.strings b/Telegram/Telegram-iOS/en.lproj/InfoPlist.strings
-index 5d8809ed..046ecb0a 100644
+index 5d8809e..046ecb0 100644
 --- a/Telegram/Telegram-iOS/en.lproj/InfoPlist.strings
 +++ b/Telegram/Telegram-iOS/en.lproj/InfoPlist.strings
 @@ -1,9 +1,9 @@
@@ -52129,7 +52475,7 @@ index 5d8809ed..046ecb0a 100644
  "NSPhotoLibraryUsageDescription" = "We need this so that you can share photos and videos from your photo library and save the ones you capture.";
  "NSPhotoLibraryAddUsageDescription" = "We need this so that you can save photos and videos to your photo library and save the ones you capture.";
 diff --git a/Telegram/Telegram-iOS/en.lproj/Localizable.strings b/Telegram/Telegram-iOS/en.lproj/Localizable.strings
-index 959ac883..436a070c 100644
+index 959ac88..436a070 100644
 --- a/Telegram/Telegram-iOS/en.lproj/Localizable.strings
 +++ b/Telegram/Telegram-iOS/en.lproj/Localizable.strings
 @@ -402,23 +402,23 @@
@@ -52757,7 +53103,7 @@ index 959ac883..436a070c 100644
  "WebApp.DisclaimerContinue" = "Continue";
  "WebApp.Disclaimer_URL" = "https://telegram.org/tos/mini-apps";
 diff --git a/Telegram/Telegram-iOS/ko.lproj/InfoPlist.strings b/Telegram/Telegram-iOS/ko.lproj/InfoPlist.strings
-index b692e0af..bfbbbf8f 100644
+index b692e0a..bfbbbf8 100644
 --- a/Telegram/Telegram-iOS/ko.lproj/InfoPlist.strings
 +++ b/Telegram/Telegram-iOS/ko.lproj/InfoPlist.strings
 @@ -1,5 +1,5 @@
@@ -52768,7 +53114,7 @@ index b692e0af..bfbbbf8f 100644
  "NSLocationWhenInUseUsageDescription" = "친구에게 회원님의 위치를 전송할 경우 위치를 지도에 표시하기 위해 텔레그램이 위치 정보에 접근할 수 있어야 합니다.";
  "NSLocationAlwaysUsageDescription" = "친구에게 회원님의 위치를 전송할 경우 위치를 지도에 표시하기 위해 텔레그램이 위치 정보에 접근할 수 있어야 합니다. 애플워치에 위치 전송을 위해서도 필요합니다.";
 diff --git a/submodules/BuildConfig/BUILD b/submodules/BuildConfig/BUILD
-index 3f528a26..f41bb169 100644
+index 3f528a2..f41bb16 100644
 --- a/submodules/BuildConfig/BUILD
 +++ b/submodules/BuildConfig/BUILD
 @@ -13,6 +13,15 @@ load(
@@ -52799,7 +53145,7 @@ index 3f528a26..f41bb169 100644
          "-DAPP_CONFIG_IS_APPSTORE_BUILD={}".format(telegram_is_appstore_build),
          "-DAPP_CONFIG_APPSTORE_ID={}".format(telegram_appstore_id),
 diff --git a/submodules/BuildConfig/Sources/BuildConfig.m b/submodules/BuildConfig/Sources/BuildConfig.m
-index 2e49d598..fa98728b 100644
+index 2e49d59..fa98728 100644
 --- a/submodules/BuildConfig/Sources/BuildConfig.m
 +++ b/submodules/BuildConfig/Sources/BuildConfig.m
 @@ -96,6 +96,23 @@ API_AVAILABLE(ios(10))
@@ -52840,7 +53186,7 @@ index 2e49d598..fa98728b 100644
          _dataDict = [[NSMutableDictionary alloc] init];
          
 diff --git a/submodules/Display/Source/Font.swift b/submodules/Display/Source/Font.swift
-index e53d8ae6..05b05c88 100644
+index e53d8ae..05b05c8 100644
 --- a/submodules/Display/Source/Font.swift
 +++ b/submodules/Display/Source/Font.swift
 @@ -1,5 +1,7 @@
@@ -57693,7 +58039,7 @@ z-}e1Tocqm8KdyV<(|zoDeSKH+`i_79F9D2xmg9c{8lP~(UzMij00000NkvXXu0mjf
 D7VYi2
 
 diff --git a/submodules/TelegramCallsUI/BUILD b/submodules/TelegramCallsUI/BUILD
-index c7775f32..f7fa028a 100644
+index c7775f3..f7fa028 100644
 --- a/submodules/TelegramCallsUI/BUILD
 +++ b/submodules/TelegramCallsUI/BUILD
 @@ -43,6 +43,7 @@ apple_resource_bundle(
@@ -57705,7 +58051,7 @@ index c7775f32..f7fa028a 100644
  ]
  
 diff --git a/submodules/TelegramCallsUI/Sources/CallControllerNodeV2.swift b/submodules/TelegramCallsUI/Sources/CallControllerNodeV2.swift
-index b37752b8..6eaaac3e 100644
+index b37752b..6eaaac3 100644
 --- a/submodules/TelegramCallsUI/Sources/CallControllerNodeV2.swift
 +++ b/submodules/TelegramCallsUI/Sources/CallControllerNodeV2.swift
 @@ -19,6 +19,7 @@ import MetalEngine
@@ -57781,7 +58127,7 @@ index b37752b8..6eaaac3e 100644
      }
  }
 diff --git a/submodules/TelegramCallsUI/Sources/PresentationCall.swift b/submodules/TelegramCallsUI/Sources/PresentationCall.swift
-index acedec12..d6bf0976 100644
+index acedec1..d6bf097 100644
 --- a/submodules/TelegramCallsUI/Sources/PresentationCall.swift
 +++ b/submodules/TelegramCallsUI/Sources/PresentationCall.swift
 @@ -184,6 +184,9 @@ public final class PresentationCallImpl: PresentationCall {
@@ -57856,7 +58202,7 @@ index acedec12..d6bf0976 100644
              conferenceCallContext.setIsMuted(action: value ? .muted(isPushToTalkActive: false) : .unmuted)
 diff --git a/submodules/TelegramCallsUI/Sources/TACallRecorder.swift b/submodules/TelegramCallsUI/Sources/TACallRecorder.swift
 new file mode 100644
-index 00000000..b089d78f
+index 0000000..b089d78
 --- /dev/null
 +++ b/submodules/TelegramCallsUI/Sources/TACallRecorder.swift
 @@ -0,0 +1,222 @@
@@ -58083,7 +58429,7 @@ index 00000000..b089d78f
 +    }
 +}
 diff --git a/submodules/TelegramCore/Sources/State/Core/SyncCoreReadStateExecutors.swift b/submodules/TelegramCore/Sources/State/Core/SyncCoreReadStateExecutors.swift
-index 737a85f0..39dddcec 100644
+index 737a85f..39dddce 100644
 --- a/submodules/TelegramCore/Sources/State/Core/SyncCoreReadStateExecutors.swift
 +++ b/submodules/TelegramCore/Sources/State/Core/SyncCoreReadStateExecutors.swift
 @@ -2,6 +2,8 @@ import Foundation
@@ -58107,7 +58453,7 @@ index 737a85f0..39dddcec 100644
          if peerId.namespace == Namespaces.Peer.SecretChat {
              // A read date of zero (nothing read yet, or a push no read accompanied) is not one the server takes
 diff --git a/submodules/TelegramCore/Sources/State/ManagedAccountPresence.swift b/submodules/TelegramCore/Sources/State/ManagedAccountPresence.swift
-index 7256668b..0ccfeb12 100644
+index 7256668..0ccfeb1 100644
 --- a/submodules/TelegramCore/Sources/State/ManagedAccountPresence.swift
 +++ b/submodules/TelegramCore/Sources/State/ManagedAccountPresence.swift
 @@ -1,5 +1,7 @@
@@ -58129,7 +58475,7 @@ index 7256668b..0ccfeb12 100644
              self.onlineTimer?.invalidate()
              self.onlineTimer = nil
 diff --git a/submodules/TelegramCore/Sources/State/ManagedLocalInputActivities.swift b/submodules/TelegramCore/Sources/State/ManagedLocalInputActivities.swift
-index e8e08874..d319d082 100644
+index e8e0887..d319d08 100644
 --- a/submodules/TelegramCore/Sources/State/ManagedLocalInputActivities.swift
 +++ b/submodules/TelegramCore/Sources/State/ManagedLocalInputActivities.swift
 @@ -2,6 +2,8 @@ import Foundation
@@ -58158,7 +58504,7 @@ index e8e08874..d319d082 100644
                  if let activity = activity {
                      switch activity {
 diff --git a/submodules/TelegramCore/Sources/State/ManagedSynchronizeViewStoriesOperations.swift b/submodules/TelegramCore/Sources/State/ManagedSynchronizeViewStoriesOperations.swift
-index 342fef32..3baf76c7 100644
+index 342fef3..3baf76c 100644
 --- a/submodules/TelegramCore/Sources/State/ManagedSynchronizeViewStoriesOperations.swift
 +++ b/submodules/TelegramCore/Sources/State/ManagedSynchronizeViewStoriesOperations.swift
 @@ -2,6 +2,8 @@ import Foundation
@@ -58182,7 +58528,7 @@ index 342fef32..3baf76c7 100644
          return .complete()
      }
 diff --git a/submodules/TelegramCore/Sources/State/SynchronizePeerReadState.swift b/submodules/TelegramCore/Sources/State/SynchronizePeerReadState.swift
-index ab537004..088d110b 100644
+index ab53700..088d110 100644
 --- a/submodules/TelegramCore/Sources/State/SynchronizePeerReadState.swift
 +++ b/submodules/TelegramCore/Sources/State/SynchronizePeerReadState.swift
 @@ -1,6 +1,8 @@
@@ -58206,7 +58552,7 @@ index ab537004..088d110b 100644
          // Decide whether a request is needed before looking the peer up: inputSecretChat fails
          // with .retry when the peer is not a TelegramSecretChat, which would respin an operation
 diff --git a/submodules/TelegramCore/Sources/TelegramEngine/Messages/Stories.swift b/submodules/TelegramCore/Sources/TelegramEngine/Messages/Stories.swift
-index 1974dcae..5b3296c5 100644
+index 1974dca..5b3296c 100644
 --- a/submodules/TelegramCore/Sources/TelegramEngine/Messages/Stories.swift
 +++ b/submodules/TelegramCore/Sources/TelegramEngine/Messages/Stories.swift
 @@ -2,6 +2,8 @@ import Foundation
@@ -58230,7 +58576,7 @@ index 1974dcae..5b3296c5 100644
              return transaction.getPeer(peerId).flatMap(apiInputPeer)
          }
 diff --git a/submodules/TelegramUI/Components/Stories/StoryContainerScreen/Sources/StoryItemSetContainerComponent.swift b/submodules/TelegramUI/Components/Stories/StoryContainerScreen/Sources/StoryItemSetContainerComponent.swift
-index 29a56af2..f77f88c8 100644
+index 29a56af..f77f88c 100644
 --- a/submodules/TelegramUI/Components/Stories/StoryContainerScreen/Sources/StoryItemSetContainerComponent.swift
 +++ b/submodules/TelegramUI/Components/Stories/StoryContainerScreen/Sources/StoryItemSetContainerComponent.swift
 @@ -7565,9 +7565,11 @@ public final class StoryItemSetContainerComponent: Component {
@@ -58256,7 +58602,7 @@ index 29a56af2..f77f88c8 100644
                              } else {
                                  self.presentSaveUpgradeScreen()
 diff --git a/submodules/TelegramUI/Sources/AppDelegate.swift b/submodules/TelegramUI/Sources/AppDelegate.swift
-index d7067d25..c2f6918c 100644
+index d7067d2..c2f6918 100644
 --- a/submodules/TelegramUI/Sources/AppDelegate.swift
 +++ b/submodules/TelegramUI/Sources/AppDelegate.swift
 @@ -595,7 +595,14 @@ private func extractAccountManagerState(records: AccountRecordsView<TelegramAcco
@@ -58303,7 +58649,7 @@ index d7067d25..c2f6918c 100644
                  
                  return icons
 diff --git a/submodules/TelegramUI/Sources/TelegramRootController.swift b/submodules/TelegramUI/Sources/TelegramRootController.swift
-index 9a01660e..874c9302 100644
+index 9a01660..874c930 100644
 --- a/submodules/TelegramUI/Sources/TelegramRootController.swift
 +++ b/submodules/TelegramUI/Sources/TelegramRootController.swift
 @@ -1,5 +1,6 @@
@@ -58322,7 +58668,7 @@ index 9a01660e..874c9302 100644
          tabBarController.navigationPresentation = .master
          // The server's killswitch for swipes between tabs: any value turns them off, from the next swipe on.
 diff --git a/submodules/TelegramUIPreferences/Sources/PresentationThemeSettings.swift b/submodules/TelegramUIPreferences/Sources/PresentationThemeSettings.swift
-index ff7b0c82..118fc7c9 100644
+index ff7b0c8..118fc7c 100644
 --- a/submodules/TelegramUIPreferences/Sources/PresentationThemeSettings.swift
 +++ b/submodules/TelegramUIPreferences/Sources/PresentationThemeSettings.swift
 @@ -721,7 +721,14 @@ public struct PresentationThemeSettings: Codable {
@@ -58342,7 +58688,7 @@ index ff7b0c82..118fc7c9 100644
      
      public init(theme: PresentationThemeReference, themePreferredBaseTheme: [Int64: TelegramBaseTheme], themeSpecificAccentColors: [Int64: PresentationThemeAccentColor], themeSpecificChatWallpapers: [Int64: TelegramWallpaper], useSystemFont: Bool, fontSize: PresentationFontSize, listsFontSize: PresentationFontSize, chatBubbleSettings: PresentationChatBubbleSettings, automaticThemeSwitchSetting: AutomaticThemeSwitchSetting, largeEmoji: Bool, reduceMotion: Bool) {
 diff --git a/submodules/TelegramVoip/Sources/OngoingCallContext.swift b/submodules/TelegramVoip/Sources/OngoingCallContext.swift
-index 4500904e..62783ea0 100644
+index 4500904..62783ea 100644
 --- a/submodules/TelegramVoip/Sources/OngoingCallContext.swift
 +++ b/submodules/TelegramVoip/Sources/OngoingCallContext.swift
 @@ -902,6 +902,12 @@ public final class OngoingCallContext {
@@ -58359,7 +58705,7 @@ index 4500904e..62783ea0 100644
              self.impl.setTone(tone.flatMap { tone in
                  CallAudioTone(samples: tone.samples, sampleRate: tone.sampleRate, loopCount: tone.loopCount)
 diff --git a/submodules/TgVoipWebrtc/PublicHeaders/TgVoipWebrtc/OngoingCallThreadLocalContext.h b/submodules/TgVoipWebrtc/PublicHeaders/TgVoipWebrtc/OngoingCallThreadLocalContext.h
-index f49ffff4..ffcf3be4 100644
+index f49ffff..ffcf3be 100644
 --- a/submodules/TgVoipWebrtc/PublicHeaders/TgVoipWebrtc/OngoingCallThreadLocalContext.h
 +++ b/submodules/TgVoipWebrtc/PublicHeaders/TgVoipWebrtc/OngoingCallThreadLocalContext.h
 @@ -79,6 +79,10 @@
@@ -58374,7 +58720,7 @@ index f49ffff4..ffcf3be4 100644
  - (void)stop;
  
 diff --git a/submodules/TgVoipWebrtc/Sources/OngoingCallThreadLocalContext.mm b/submodules/TgVoipWebrtc/Sources/OngoingCallThreadLocalContext.mm
-index 107af841..847ee5c5 100644
+index 107af84..847ee5c 100644
 --- a/submodules/TgVoipWebrtc/Sources/OngoingCallThreadLocalContext.mm
 +++ b/submodules/TgVoipWebrtc/Sources/OngoingCallThreadLocalContext.mm
 @@ -170,6 +170,28 @@ public:
